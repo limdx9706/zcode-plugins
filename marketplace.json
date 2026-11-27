@@ -74,6 +74,20 @@
         "zh-CN": "从剧本到成片的四步短视频流水线：九宫格分镜 → 本地 H3 快速出样片 → Seedance 2.5（LibTV）480P + 本地超分 → FableCut 剪辑，带逐帧质检闸门与配置驱动的脚本套件。"
       },
       "category": "video"
+    },
+    {
+      "name": "gzh-craft",
+      "source": "./gzh-craft",
+      "version": "0.1.0",
+      "description": "WeChat official account article craft: structure, one-off design system, WeChat-safe HTML, cover/hero, image rights, accessibility, mixed typesetting, and draft delivery.",
+      "displayName": "GZH Craft",
+      "displayName_i18n": {
+        "zh-CN": "公众号排版"
+      },
+      "description_i18n": {
+        "zh-CN": "微信公众号推文排版纪律：结构、一次性设计系统、微信安全 HTML、封面/首屏、图片版权、可访问性、中英混排与草稿交付。"
+      },
+      "category": "content-creation"
     }
   ]
 }

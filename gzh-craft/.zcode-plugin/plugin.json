@@ -1,0 +1,28 @@
+{
+  "name": "gzh-craft",
+  "version": "0.1.0",
+  "description": "WeChat official account article craft: structure, one-off design system, WeChat-safe HTML, cover/hero, image rights, accessibility, mixed typesetting, and draft delivery.",
+  "description_i18n": {
+    "en": "WeChat official account article craft: structure, one-off design system, WeChat-safe HTML, cover/hero, image rights, accessibility, mixed typesetting, and draft delivery.",
+    "zh-CN": "微信公众号推文排版纪律：结构、一次性设计系统、微信安全 HTML、封面/首屏、图片版权、可访问性、中英混排与草稿交付。"
+  },
+  "author": {
+    "name": "lidongxin",
+    "url": "https://github.com/limdx9706"
+  },
+  "repository": "https://github.com/limdx9706/zcode-plugins",
+  "license": "MIT",
+  "keywords": [
+    "wechat",
+    "official-account",
+    "gzh",
+    "typesetting",
+    "html",
+    "cover",
+    "accessibility",
+    "chinese-typography",
+    "公众号",
+    "排版"
+  ],
+  "skills": "./skills"
+}

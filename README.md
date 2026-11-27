@@ -21,6 +21,7 @@ Pin a branch or tag when needed: `limdx9706/zcode-plugins@main`.
 | [`aliyun-devops`](./aliyun-devops) | Drives the Yunxiao (云效) CLI — Flow pipelines and logs, AppStack deploys, Codeup repos and MRs, Projex work items and effort hours, packages, tests. Covers all 441 `aliyun devops` subcommands | Alibaba Cloud CLI with the `aliyun-cli-devops` plugin, Yunxiao personal access token (`~/.yunxiao_env`) |
 | [`wiztree`](./wiztree) | Drives the local WizTree disk analyzer — scan drives/folders, export CSV and treemap PNG, locate large files and duplicates, plan safe cleanup | Windows, WizTree 4.x (winget or portable), Administrator rights recommended for full scans |
 | [`ninegrid-pipeline`](./ninegrid-pipeline) | End-to-end short-video pipeline — nine-grid storyboard, local H3 preview, Seedance 2.5 (LibTV) 480P + local upscale, FableCut edit with frame-level QC gates | ComfyUI (H3) with a venv, `libtv` CLI logged in, ffmpeg, FableCut editor server, Python with torch for upscaling |
+| [`gzh-craft`](./gzh-craft) | WeChat official account article craft — structure, one-off design system, WeChat-safe HTML, cover/hero, image rights, accessibility, mixed typesetting, draft delivery | Node/npx, Python 3, WeChat backend login or AppID/Secret |
 
 ## Layout
 
