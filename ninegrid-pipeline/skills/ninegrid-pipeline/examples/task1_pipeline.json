@@ -1,0 +1,1554 @@
+{
+ "project": {
+  "name": "老伙计，该退休啦（口腔科普 3D 潮玩短片）",
+  "root": "D:/AI/task/task1 科普解说",
+  "handoff_dir": "D:/AI/task/task1 科普解说/ZCode_生成交接_2026-11-22",
+  "script_docx": "老伙计该退休啦-分镜脚本（小雨解说版）.docx",
+  "work_dir": "edit/ref2v"
+ },
+ "assets": {
+  "cells_dir": "<handoff_dir>/单格",
+  "sheets": {
+   "K": {
+    "label": "困困",
+    "path": "D:\\AI\\task\\refs\\characters\\kunkun\\Sheet_官方设计.png",
+    "h3": "the collectible-figure girl Kunkun, chestnut bob and full bangs, large droopy brown eyes, pink round blush, beige-grey hoodie with drawstrings, matching cuffed sweatpants, cream sneakers",
+    "sd": "3D潮玩女孩困困（栗色波波头齐刘海、下垂棕色大眼睛、粉色圆腮红、米灰色连帽卫衣带袋鼠兜、同色束脚卫裤、奶油色运动鞋）"
+   },
+   "X": {
+    "label": "小雨",
+    "path": "D:\\AI\\task\\refs\\characters\\xiaoyu\\Sheet_官方设计.png",
+    "h3": "the collectible-figure boy Xiaoyu, orange transparent bottle helmet half-filled with orange liquid, white bottle cap with red plush trim, navy star-shaped eyes, red polka-dot overall shorts with the orange 雨 badge, white T-shirt, red socks, orange-yellow shoes",
+    "sd": "3D潮玩男孩小雨（头顶半个橙色透明瓶头盔内装半瓶橙色液体、白色瓶盖带红色绒毛边、藏青色星形眼、红底白点背带短裤配橙色雨字徽章、白色T恤、红袜子、橙黄色运动鞋）"
+   }
+  },
+  "voices": {
+   "kunkun": {
+    "label": "困困",
+    "path": "D:\\AI\\task\\refs\\characters\\kunkun\\音色_去背景.wav",
+    "h3": "a clean 4-second Mandarin girl vocal"
+   },
+   "xiaoyu": {
+    "label": "小雨",
+    "path": "D:\\AI\\task\\refs\\characters\\xiaoyu\\音色_去背景.wav",
+    "h3": "a clean Mandarin boy vocal"
+   }
+  }
+ },
+ "pronunciation_locks": [
+  [
+   "炸了",
+   "榨了"
+  ],
+  [
+   "倒伏",
+   "到伏"
+  ],
+  [
+   "弹不回来",
+   "谈不回来"
+  ],
+  [
+   "划伤",
+   "滑伤"
+  ],
+  [
+   "龈沟",
+   "银沟"
+  ]
+ ],
+ "h3": {
+  "w": 864,
+  "h": 480,
+  "frames": 243,
+  "fps": 24,
+  "seed": 20261122,
+  "clip_kind": "3D collectible-figure animation clip",
+  "language": "Chinese",
+  "style": "The target video is a soft 3D collectible-figure animation with rounded forms, clean specular materials and creamy morning light from the upper left.",
+  "comfy_tools": "D:/AI/manju/tools/comfy_gen.py",
+  "comfy_base": "http://127.0.0.1:8188",
+  "timeout": 7200,
+  "prompt_subdir": "pipeline_out/prompts_h3",
+  "out_dir": "pipeline_out/h3"
+ },
+ "sd": {
+  "model": "Seedance 2.5 Flash",
+  "modeType": "mixed2video",
+  "ratio": "16:9",
+  "resolution": "480p",
+  "duration": 10,
+  "enableSound": "on",
+  "count": 1,
+  "node_suffix": "sd25f480",
+  "credit_per_clip": 130,
+  "style": "3D潮玩风格动画：圆润造型、干净的镜面材质、柔和的晨光",
+  "scene": "暖色调潮玩浴室：奶油色长台面与内嵌水槽、壁挂镀铬水龙头、薄荷绿瓷砖下墙与奶油色上墙、木框镜子、毛巾架和皂液瓶，左上方奶油色晨光",
+  "scene_note_macro": "整体风格统一为暖色调潮玩浴室教学场景，光线方向与关键帧一致。",
+  "prompt_subdir": "pipeline_out/prompts_sd",
+  "out_dir": "pipeline_out/sd",
+  "poll_sec": 12,
+  "poll_max": 60
+ },
+ "sr": {
+  "scale": 1.5,
+  "batch": 4,
+  "sr_video": "D:/AI/manju/tools/sr_video.py",
+  "venv_python": "D:/AI/image/ComfyUI/venv/Scripts/python.exe",
+  "min_free_mb": 3000,
+  "wait_max_min": 240,
+  "timeout_sec": 1800,
+  "pattern": "*480*.mp4",
+  "out_subdir": "sr720",
+  "out_suffix": "_sr720"
+ },
+ "clips": [
+  {
+   "name": "c01a",
+   "grid": "A",
+   "cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05"
+   ],
+   "kfs": [
+    [
+     "A01",
+     0
+    ],
+    [
+     "A02",
+     36
+    ],
+    [
+     "A03",
+     62
+    ],
+    [
+     "A04",
+     173
+    ],
+    [
+     "A05",
+     192
+    ]
+   ],
+   "sheets": [
+    "K"
+   ],
+   "voices": [
+    "kunkun"
+   ],
+   "cuts": [],
+   "subtitle": "刷毛有点炸了？算了，冲干净，还能接着用！",
+   "expect": "刷毛有点榨了？算了，冲干净，还能接着用！",
+   "seed_override": {},
+   "qc_crop": "480:320:160:80",
+   "h3_prompt_file": "edit/ref2v/pass_prompts_kf/c01a_prompt.txt",
+   "sd": {
+    "teaching": false,
+    "cast": [
+     "K"
+    ],
+    "sheets": [
+     "K"
+    ],
+    "goal": "生成一段3D潮玩风格口腔科普动画片段：潮玩女孩困困在水槽水流下冲洗一支刷毛外翻的旧牙刷，自言自语宽慰自己，随后左侧墙壁突然布满细密裂纹。",
+    "first": "固定中近景：困困站在画面右侧，双手在壁挂镀铬水龙头的水流下冲洗旧牙刷（白色刷柄、青绿色握柄、刷毛明显外翻分叉），水珠弹入瓷盆，左侧墙壁完好。",
+    "kf": [
+     "她把湿牙刷向上抬向自己，拇指仍按在青绿色握柄上，残余水珠落回池盆，视线跟随刷头移动。",
+     "镜头小幅度缓慢推近，她把牙刷举到胸前高度，面带微笑开口说话。",
+     "她的嘴唇刚刚闭合，视线开始转向左侧，右腕冻结在半举姿势；左墙仍完好，左侧传来轻微的陶瓷吱声。",
+     "切换到更宽构图：细密的放射状裂纹蔓延布满左侧瓷砖，伴有短促的灰缝爆响，砖块仍嵌在原位；困困在右侧注视裂墙。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，水声稳定，困困闭着嘴唇观察刷毛。",
+     "阶段一（约第1-2秒）：她把湿牙刷向上抬向自己，残余水珠落回池盆，视线跟着刷头；结束时牙刷举在半空，水珠落定。",
+     "阶段二（约第3秒起）：镜头小幅缓慢推近，她露出微笑，用自然的普通话开口说：{刷毛有点榨了？算了，冲干净，还能接着用！}她说话时水声降低垫底。",
+     "阶段三（约第7秒）：她的嘴唇刚闭合，视线开始向左转，右腕冻结在半举姿势，墙面上还看不到裂缝，只有轻微陶瓷吱声。",
+     "阶段四（约第8秒）：切到更宽构图，细密放射状裂纹在左侧瓷砖蔓延，短促灰缝爆响，砖块仍嵌在框内。",
+     "结束时：定格在裂墙状态，裂纹完全成形，困困在右侧注视。"
+    ],
+    "keep": "保持困困的身份与服装、旧牙刷的白柄青绿握柄结构与外翻刷毛、浴室布局与晨光方向、道具位置稳定。",
+    "sound": "声音：<持续水流声>开场并随水珠滴落瓷盆；说话时水声降低；<轻微陶瓷吱声>引出<短促灰缝爆响>；安静浴室底噪收尾；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c01b",
+   "grid": "A",
+   "cells": [
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09"
+   ],
+   "kfs": [
+    [
+     "A05",
+     0
+    ],
+    [
+     "A06",
+     38
+    ],
+    [
+     "A07",
+     96
+    ],
+    [
+     "A08",
+     154
+    ],
+    [
+     "A09",
+     197
+    ]
+   ],
+   "sheets": [
+    "K",
+    "X"
+   ],
+   "voices": [
+    "xiaoyu"
+   ],
+   "cuts": [
+    1.6,
+    4.0,
+    6.4,
+    8.2
+   ],
+   "subtitle": "困困，洗干净了，它就真的还能刷干净牙吗？",
+   "expect": "困困，洗干净了，它就真的还能刷干净牙吗？",
+   "seed_override": {},
+   "h3": {
+    "s1": "the warm collectible-toy bathroom with its long cream counter and inset basin, wall-mounted chrome faucet, mint-green tiled lower wall and cream upper wall, wooden-framed mirror, towel rail and soap bottle",
+    "story": "Opening on the cracked left wall, the tiles burst and Xiaoyu springs through the opening, lands on the ledge and questions Kunkun, whose sleeve sweeps past the lens before an over-shoulder close-up lands on the splayed tufts.",
+    "anchors": [
+     [
+      "A06",
+      2,
+      "the tiles bursting forward as Xiaoyu is already through the opening mid-air, palm out, Kunkun flinching on the right"
+     ],
+     [
+      "A07",
+      3,
+      "Xiaoyu landed with both yellow shoes pressed on the solid left ledge, palm still raised, Kunkun's wrist frozen"
+     ],
+     [
+      "A08",
+      4,
+      "the gray sleeve sweeping close past the lens, opening to reveal the central old brush and Xiaoyu's raised palm"
+     ],
+     [
+      "A09",
+      5,
+      "the over-shoulder close-up leading to the two splayed bristle tufts"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame: the cracks lengthen and link, a few grout lines pop, small grit dusts down from the seams while Kunkun stands on the right, wrist frozen mid-lift, eyes locked on the wall."
+     ],
+     [
+      1.6,
+      "several tiles burst forward and to the right in a single beat, shards clattering onto the counter and a puff of dust rolling out; Xiaoyu is already through the opening mid-air, body leaning forward, shoes off the counter, one open palm thrust toward Kunkun, whose shoulder flinches."
+     ],
+     [
+      4.0,
+      "both yellow shoes land together on the solid left ledge, knees bending once, palm still raised; debris ticks settle around the fresh opening."
+     ],
+     [
+      6.4,
+      "from behind Kunkun's right shoulder her gray sleeve sweeps close past the lens, then slides away to reveal the central old brush and Xiaoyu's raised palm behind it."
+     ],
+     [
+      8.2,
+      "an over-shoulder close-up: his hand enters from the left edge and leads the eye to the two right-falling splayed bristle tufts on the wet brush; both mouths stay out of frame."
+     ]
+    ],
+    "dlg": [
+     [
+      2,
+      "Xiaoyu (S1)",
+      "on",
+      "困困，",
+      "The shout is interrupted by the cut and <scenetrans> continues seamlessly across the cut."
+     ],
+     [
+      3,
+      "Xiaoyu (S1)",
+      "on",
+      "洗干净了，",
+      ""
+     ],
+     [
+      4,
+      "Xiaoyu (S1)",
+      "vo",
+      "它就真的还能",
+      ""
+     ],
+     [
+      5,
+      "Xiaoyu (S1)",
+      "vo",
+      "刷干净牙吗？",
+      ""
+     ]
+    ],
+    "snd": "Short grout pops open the clip over quiet room tone, then one sharp tile burst with shards clattering across the counter and a soft dust thump. Sneakers squeak once on the counter edge as the boy lands, debris ticks settle, fabric sweeps past the lens, and quiet bathroom room tone closes with one last water drip."
+   },
+   "sd": {
+    "teaching": false,
+    "cast": [
+     "K",
+     "X"
+    ],
+    "sheets": [
+     "K",
+     "X"
+    ],
+    "goal": "生成一段3D潮玩风格口腔科普动画片段：左墙瓷砖爆裂，小雨破墙而入落在台沿质问困困，袖子掠过镜头后过肩特写落在分叉的刷毛上。",
+    "first": "较宽构图：左侧墙已有细密放射状裂纹，砖块仍嵌在框内；困困站在右侧，右腕冻结在半举姿势，目光锁定墙面。",
+    "kf": [
+     "数块瓷砖向前向右一次性爆开，小雨已经穿在洞口中腾空向前，一只手掌朝前伸出，困困在右侧肩膀惊缩。",
+     "小雨双脚黄色运动鞋同时落在左侧实心台沿上，膝盖弯了一下，手掌仍抬起；碎屑轻响沉淀。",
+     "灰袖从困困右肩后掠过镜头前景又滑开，露出中央的旧牙刷和小雨身后抬起的手掌。",
+     "过肩特写：一只手从画面左缘伸入，把视线引向湿刷上两束向右倒伏的分叉刷毛。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，裂纹延长连片，几条灰缝爆响，少量尘粒从缝口洒落，困困举腕冻结注视墙面。",
+     "阶段一（约第2秒）：数块瓷砖一次性爆开，碎片落在台面上并扬起一阵尘土，小雨已经穿在洞口中腾空向前，一只手掌朝困困伸出；他用自然的普通话大喊：{困困，}喊声被切镜打断，台词跨镜头无缝连续。",
+     "阶段二（约第4秒）：小雨双脚落在左侧实心台沿上，膝盖弯了一下，手掌仍抬起，碎屑轻响沉淀；他继续画内说：{洗干净了，}",
+     "阶段三（约第6-7秒）：灰袖从困困右肩后掠过镜头前景又滑开，露出中央旧牙刷；他转为画面外旁白，用普通话问：{它就真的还能}",
+     "阶段四（约第8秒）：过肩特写，一只手从左缘伸入引向两束向右倒伏的分叉刷毛；他画外继续问：{刷干净牙吗？}两个角色的嘴都不在画内。",
+     "结束时：定格在过肩特写的分叉刷毛上。"
+    ],
+    "keep": "保持困困与小雨的身份与服装、破墙洞口位置、旧牙刷与分叉刷毛状态、浴室布局与晨光方向稳定。",
+    "sound": "声音：<短促灰缝爆响>开场，<瓷砖爆裂>碎片落台并扬尘；<球鞋落台沿的吱声>一次；碎屑轻响沉淀；<布料掠过镜头的拂动声>；安静浴室底噪和最后一滴水滴收尾；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c02a",
+   "grid": "B",
+   "cells": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05"
+   ],
+   "kfs": [
+    [
+     "B01",
+     0
+    ],
+    [
+     "B02",
+     34
+    ],
+    [
+     "B03",
+     103
+    ],
+    [
+     "B04",
+     144
+    ],
+    [
+     "B05",
+     168
+    ]
+   ],
+   "sheets": [],
+   "voices": [
+    "xiaoyu"
+   ],
+   "cuts": [
+    1.4,
+    4.3,
+    6.0,
+    7.0
+   ],
+   "subtitle": "洗得再干净，倒伏分叉的刷毛也变不回去——就像塌掉的弹簧，擦得再亮，也弹不回来了。",
+   "expect": "洗得再干净，到伏分叉的刷毛也变不回去——就像塌掉的弹簧，擦得再亮，也谈不回来了。",
+   "seed_override": {},
+   "h3": {
+    "s1": "the warm collectible-toy bathroom countertop shared by <Picture 1> through <Picture 4>, with the cream sink edge and chrome faucet blurred out of focus; the teaching micro shots share one fixed camera position",
+    "story": "Over macro shots of the splayed bristles and the collapsed spring, the explainer boy (S1) says in an off-screen voiceover that washing cannot restore worn bristles, using the tilted spring as the analogy.",
+    "anchors": [
+     [
+      "B02",
+      2,
+      "a single water bead stretching at the tip of the outer tuft, trembling once before dropping"
+     ],
+     [
+      "B03",
+      3,
+      "a thin metal coil spring lying tipped to the right on the same countertop, presser plate on its top coil, base fixed"
+     ],
+     [
+      "B04",
+      4,
+      "the presser plate lifting off the top coil as the spring tip bounces up once, the coil still leaning right"
+     ],
+     [
+      "B05",
+      5,
+      "the wet old brush on the left and the tilted spring on the right, both leaning the same way"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame, the macro locked on the wet splayed tuft."
+     ],
+     [
+      1.4,
+      "the water bead stretches at the tip of the outer tuft, trembles once, and drops into the basin below."
+     ],
+     [
+      4.3,
+      "the shot cuts to the same countertop: the thin metal coil spring lies tipped to the right, presser plate resting on its top coil, base fixed."
+     ],
+     [
+      6.0,
+      "the presser plate lifts off the top coil and the spring tip bounces up once, the coil still leaning right."
+     ],
+     [
+      7.0,
+      "the shot settles on the side-by-side: the wet old brush on the left and the tilted spring on the right, both leaning the same way, and holds to the end."
+     ]
+    ],
+    "dlg": [
+     [
+      1,
+      "the explainer boy (S1)",
+      "vo",
+      "洗得再干净，",
+      ""
+     ],
+     [
+      2,
+      "the explainer boy (S1)",
+      "vo",
+      "到伏分叉的刷毛也变不回去——",
+      ""
+     ],
+     [
+      3,
+      "the explainer boy (S1)",
+      "vo",
+      "就像塌掉的弹簧，",
+      ""
+     ],
+     [
+      4,
+      "the explainer boy (S1)",
+      "vo",
+      "擦得再亮，",
+      ""
+     ],
+     [
+      5,
+      "the explainer boy (S1)",
+      "vo",
+      "也谈不回来了。",
+      ""
+     ]
+    ],
+    "snd": "Quiet bathroom room tone runs under the whole clip. One water bead stretches and plinks into the basin; the metal spring gives a single short, quickly damped boing; soft macro-room silence holds between the beats."
+   },
+   "sd": {
+    "teaching": true,
+    "cast": [],
+    "sheets": [],
+    "goal": "生成一段3D潮玩风格口腔科普动画微距教学片段：外翻刷毛上的水珠特写与倒塌弹簧类比镜头，男孩小雨以画外音解说洗不回原形。全程镜头保持极缓推近或横移，任何一秒都不静止。",
+    "first": "微距机位正极缓推近：湿的外翻分叉刷毛束充满画面中心，灰袖在远处虚化。",
+    "kf": [
+     "外束毛尖上一颗水珠正在拉长，周围的刷毛随水膜张力轻微颤动。",
+     "细金属线圈弹簧向右倒卧在台面上，压板搭在上圈，簧圈自上而下残余波动一圈圈衰减。",
+     "压板从上圈被压下再抬起，簧尖向上弹动两次，波动沿线圈传递，线圈仍向右倾斜。",
+     "并排画面：湿旧牙刷在左、向右倾倒的弹簧在右，同向倾斜；两束毛尖上的水珠正在各自缓慢滑动。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，镜头极缓推近湿分叉刷毛束，毛尖随水膜轻微颤动。",
+     "阶段一（约第1-2秒）：毛尖上的水珠拉长、颤动一次后滴落进下方水盆，滴落点泛开一圈小涟漪；小雨在画面外用普通话旁白：{洗得再干净，}",
+     "阶段二（约第4秒）：镜头横向滑移到同一台面的细金属弹簧，弹簧向右倒卧、压板搭在上圈，簧圈残余波动自上而下衰减；他旁白：{到伏分叉的刷毛也变不回去——}",
+     "阶段三（约第6秒）：压板被压下再抬起，簧尖向上弹动两次，波动沿线圈传递，线圈仍右倾；他旁白：{就像塌掉的弹簧，}",
+     "阶段四（约第7秒）：镜头后拉成并排画面，湿旧牙刷在左、倾倒弹簧在右，同向倾斜；两束毛尖上的水珠各自缓慢滑动；他旁白：{擦得再亮，}",
+     "阶段五（收尾）：镜头极缓推近两束毛尖之间的水珠；他旁白：{也谈不回来了。}",
+     "结束时：并排画面中水珠继续滑落、弹簧残余微颤，镜头保持极缓推近直到最后一帧，画面内无人物出现，无口型。"
+    ],
+    "keep": "保持台面布局与光线方向、旧牙刷与弹簧的结构与倾倒方向、微距机位运动方向稳定；全程没有任何超过一秒的完全静止画面。",
+    "sound": "声音：安静浴室底噪贯穿；<水珠拉长后滴落水盆的轻响>一次；<短促快速衰减的弹簧boing声>两次；节拍之间保持安静；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c02b",
+   "grid": "B",
+   "cells": [
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09"
+   ],
+   "kfs": [
+    [
+     "B05",
+     0
+    ],
+    [
+     "B06",
+     38
+    ],
+    [
+     "B07",
+     96
+    ],
+    [
+     "B08",
+     158
+    ],
+    [
+     "B09",
+     197
+    ]
+   ],
+   "sheets": [
+    "X"
+   ],
+   "voices": [
+    "xiaoyu"
+   ],
+   "cuts": [
+    1.6,
+    4.0,
+    6.6,
+    8.2
+   ],
+   "subtitle": "刷毛根部的细菌生物膜，光用水冲根本冲不掉；",
+   "expect": "刷毛根部的细菌生物膜，光用水冲根本冲不掉；",
+   "seed_override": {},
+   "h3": {
+    "s1": "the same warm bathroom countertop; the teaching micro shots share one fixed camera position, and the final shot returns to the bathroom view",
+    "story": "Over macro shots of the bristle roots, the explainer boy (S1) explains in an off-screen voiceover that biofilm resists plain water, then points at the translucent teal display window.",
+    "anchors": [
+     [
+      "B06",
+      2,
+      "the bristle roots at frame center with water light sweeping from the left, a thin pale attachment layer visible at the base"
+     ],
+     [
+      "B07",
+      3,
+      "a thin film of water reaching a loose pale residue fleck beside the bristle base"
+     ],
+     [
+      "B08",
+      4,
+      "the fleck drifting rightward out of the frame with the water while a thinner attachment layer stays visible"
+     ],
+     [
+      "B09",
+      5,
+      "Xiaoyu standing on the left facing right, his finger resting on the edge of the translucent teal display window showing a molar outline with a pink gum line"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame, the side-by-side props holding still for a beat."
+     ],
+     [
+      1.6,
+      "the macro returns to the bristle roots at frame center with water light sweeping from the left."
+     ],
+     [
+      4.0,
+      "a thin film of water reaches a loose pale residue fleck beside the bristle base."
+     ],
+     [
+      6.6,
+      "the fleck drifts rightward out of the frame with the water while the thinner attachment layer stays visible; no dialogue."
+     ],
+     [
+      8.2,
+      "the shot cuts back to the bathroom: Xiaoyu stands on the left facing right, his finger resting on the edge of the teal display window; the clip ends as a hook."
+     ]
+    ],
+    "dlg": [
+     [
+      2,
+      "the explainer boy (S1)",
+      "vo",
+      "刷毛根部的细菌生物膜，",
+      ""
+     ],
+     [
+      3,
+      "the explainer boy (S1)",
+      "vo",
+      "光用水冲根本冲不掉；",
+      ""
+     ]
+    ],
+    "snd": "Quiet bathroom room tone continues under the macro shots. A thin film of water sweeps across the bristle base and carries the pale residue fleck out of frame with a soft trickle, and the room tone steadies when the view returns to the bathroom."
+   },
+   "sd": {
+    "teaching": false,
+    "cast": [
+     "X"
+    ],
+    "sheets": [
+     "X"
+    ],
+    "goal": "生成一段3D潮玩风格口腔科普动画微距教学片段：刷毛根部细菌生物膜经水冲仍残留的微距演示，收尾切回浴室展示窗作为钩子。",
+    "first": "并排状态：湿旧牙刷在左、向右倾倒的弹簧在右，两者同向倾斜。",
+    "kf": [
+     "微距回到刷毛根部：水光从左侧扫过，毛基可见一层淡色附着物。",
+     "一层薄水膜触及毛基旁的一粒淡色残留颗粒。",
+     "颗粒随水向右漂出画面，更薄的附着层仍可见。",
+     "切回浴室：小雨站在左侧面向右，手指搭在半透明青色展示窗边缘，窗内显示磨牙轮廓和粉色牙龈线。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，并排道具静止一拍。",
+     "阶段一（约第2秒）：微距回到刷毛根部，水光从左扫过，毛基有淡色附着层；小雨在画面外用普通话旁白：{刷毛根部的细菌生物膜，}",
+     "阶段二（约第4秒）：薄水膜触及毛基旁的淡色残留颗粒；他旁白：{光用水冲根本冲不掉；}",
+     "阶段三（约第6-7秒）：颗粒随水向右漂出画面，更薄的附着层仍可见；此处无台词。",
+     "阶段四（约第8秒）：切回浴室，小雨站左面向右，手指搭在青色展示窗边缘，窗内磨牙轮廓清晰；他自然闭口。",
+     "结束时：定格在展示窗状态作为下一段的钩子。"
+    ],
+    "keep": "保持小雨的身份与服装、台面与展示窗位置、旧牙刷与弹簧状态、晨光方向稳定。",
+    "sound": "声音：安静浴室底噪在微距段落延续；<薄水膜扫过毛基的涓流声>并带走残留颗粒；回到浴室时底噪回稳；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c03a",
+   "grid": "C",
+   "cells": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05"
+   ],
+   "kfs": [
+    [
+     "C01",
+     0
+    ],
+    [
+     "C02",
+     72
+    ],
+    [
+     "C03",
+     144
+    ],
+    [
+     "C04",
+     173
+    ],
+    [
+     "C05",
+     209
+    ]
+   ],
+   "sheets": [],
+   "voices": [
+    "xiaoyu"
+   ],
+   "cuts": [
+    3.0,
+    6.0,
+    7.2,
+    8.7
+   ],
+   "subtitle": "分叉的毛尖，还可能划伤牙龈。刷牙要靠刷毛 45 度伸进龈沟、轻轻颤动。刷毛一变形，贴不紧牙面、",
+   "expect": "分叉的毛尖，还可能滑伤牙龈。刷牙要靠刷毛 45 度伸进银沟、轻轻颤动。刷毛一变形，贴不紧牙面、",
+   "seed_override": {},
+   "h3": {
+    "s1": "the teaching tooth model shared by <Picture 1> through <Picture 4>, one complete milky-white molar with a pink gum line at its lower third and a cutaway root window, held under one fixed camera position",
+    "story": "On the same tooth under one fixed camera, the new brush and the worn brush brush the same plaque patch at the same angle while the explainer boy (S1) explains the 45-degree technique in an off-screen voiceover, opening on the same molar the previous clip ended pointing at.",
+    "anchors": [
+     [
+      "C02",
+      2,
+      "the brush bristles aligned diagonally toward the gum line at about forty-five degrees, contact point left with clear space around it"
+     ],
+     [
+      "C03",
+      3,
+      "the neat soft tufts just touching a small pale-yellow plaque patch near the gum line, its boundary readable"
+     ],
+     [
+      "C04",
+      4,
+      "the neat tufts bending gently over two short strokes with a locally cleaned area appearing while the gum shape holds"
+     ],
+     [
+      "C05",
+      5,
+      "the same tooth and the same starting plaque patch, now brushed by the old brush head with outward-fanned tufts, same angle, same route"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame, the teaching close-up locked on the molar; no angle arcs or numbers appear on screen."
+     ],
+     [
+      3.0,
+      "the same tooth and gum hold still while the bristles align diagonally toward the gum line at about forty-five degrees, contact point left with clear space around it."
+     ],
+     [
+      6.0,
+      "the neat soft tufts just touch a small pale-yellow plaque patch near the gum line, its boundary readable."
+     ],
+     [
+      7.2,
+      "the neat tufts bend gently over two short strokes and a locally cleaned area appears while the gum shape holds."
+     ],
+     [
+      8.7,
+      "the same camera, same tooth and the same starting plaque patch, now brushed by the old brush head with outward-fanned tufts, same angle, same route, two strokes."
+     ]
+    ],
+    "dlg": [
+     [
+      1,
+      "the explainer boy (S1)",
+      "vo",
+      "分叉的毛尖，还可能滑伤牙龈。",
+      ""
+     ],
+     [
+      2,
+      "the explainer boy (S1)",
+      "vo",
+      "刷牙要靠刷毛 45 度伸进银沟、",
+      ""
+     ],
+     [
+      3,
+      "the explainer boy (S1)",
+      "vo",
+      "轻轻颤动。",
+      ""
+     ],
+     [
+      4,
+      "the explainer boy (S1)",
+      "vo",
+      "刷毛一变形，",
+      ""
+     ],
+     [
+      5,
+      "the explainer boy (S1)",
+      "vo",
+      "贴不紧牙面、",
+      ""
+     ]
+    ],
+    "snd": "New bristles make crisp fine scrubbing strokes on the enamel while the worn brush answers with duller, muffled strokes; a soft teaching-room quiet holds underneath."
+   },
+   "sd": {
+    "teaching": true,
+    "cast": [],
+    "sheets": [],
+    "goal": "生成一段3D潮玩风格口腔科普动画教学片段：同一颗教学牙模型上，新刷头与旧刷头以相同角度、相同路线先后轻刷同一处菌斑，男孩小雨画外音讲解45度刷牙法。",
+    "first": "教学特写固定机位：乳白色完整磨牙居中，下三分之一有粉色牙龈线，新软毛刷头从左上方接近。",
+    "kf": [
+     "刷毛斜向牙龈线对齐约45度，接触点居左，周围留出清晰空间。",
+     "整齐的软毛束刚好触及龈线附近一小块淡黄色菌斑，斑块边界清晰可读。",
+     "毛束随两次短刷轻轻弯伏，出现局部洁净区，牙龈形状保持不变。",
+     "同一机位、同一颗牙、同一菌斑起点，换成外翻旧刷头，以相同角度、相同路线轻刷两次。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，教学特写锁定磨牙。",
+     "阶段一（约第3秒）：刷毛斜向龈线对齐约45度，接触点居左；小雨在画面外用普通话旁白：{分叉的毛尖，还可能滑伤牙龈。}",
+     "阶段二（约第6秒）：软毛束刚触及龈线附近的淡黄菌斑；他旁白：{刷牙要靠刷毛 45 度伸进银沟、}",
+     "阶段三（约第7秒）：毛束两次短刷轻弯，出现局部洁净区；他旁白：{轻轻颤动。}",
+     "阶段四（约第8-9秒）：同一颗牙同一菌斑起点换成外翻旧刷头，同角度同路线两刷；他旁白：{刷毛一变形，}",
+     "阶段五（收尾）：他旁白：{贴不紧牙面、}",
+     "结束时：定格在旧刷头接触菌斑的状态；全程不出现角度弧线或数字标注，无人物出镜，无口型。"
+    ],
+    "keep": "保持教学牙模型结构（乳白磨牙、粉色龈线、切开牙根观察窗）、菌斑位置与大小、刷头路线与角度、固定机位稳定。",
+    "sound": "声音：新刷毛在牙面上<清脆细密的摩擦声>，旧刷头回应<沉闷发闷的摩擦声>；教学安静的底噪垫底；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c03b",
+   "grid": "C",
+   "cells": [
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09"
+   ],
+   "kfs": [
+    [
+     "C05",
+     0
+    ],
+    [
+     "C06",
+     43
+    ],
+    [
+     "C07",
+     82
+    ],
+    [
+     "C07",
+     98
+    ],
+    [
+     "C08",
+     115
+    ],
+    [
+     "C09",
+     168
+    ]
+   ],
+   "sheets": [
+    "K",
+    "X"
+   ],
+   "voices": [
+    "xiaoyu"
+   ],
+   "cuts": [
+    1.8,
+    3.4,
+    4.8,
+    7.0
+   ],
+   "subtitle": "够不到牙缝，到处都是死角。",
+   "expect": "够不到牙缝，到处都是死角。",
+   "seed_override": {
+    "4": "20261124",
+    "25": "20261124"
+   },
+   "h3": {
+    "s1": "the teaching tooth model under one fixed camera position through the first shots, then the real bathroom for the final two shots",
+    "story": "The worn brush leaves residue between its fanned tufts while the explainer boy (S1) finishes the explanation in an off-screen voiceover; Kunkun sees the leftover plaque and the translucent window expands into a wide panel.",
+    "anchors": [
+     [
+      "C06",
+      2,
+      "between two outward-curling tuft bundles a visible gap remains; brushed spots fade while untouched spots keep the pale residue at the same coordinate"
+     ],
+     [
+      "C07",
+      3,
+      "the old brush moved aside with the residue staying at the same coordinate on the tooth"
+     ],
+     [
+      "C08",
+      4,
+      "a fixed two-figure medium shot back in the bathroom: Kunkun on the right staring at the residue patch, old brush held below chest height, Xiaoyu on the left with his finger under the narrow teal window"
+     ],
+     [
+      "C09",
+      5,
+      "the narrow teal window expanding from its slit into a wide teaching panel opening left and right"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame, the old brush holding contact on the plaque for a beat."
+     ],
+     [
+      1.8,
+      "between two outward-curling tuft bundles a visible gap remains; brushed spots fade while untouched spots keep the pale residue."
+     ],
+     [
+      3.4,
+      "the old brush moves aside and the residue stays at the same coordinate on the tooth."
+     ],
+     [
+      4.8,
+      "a fixed two-figure medium shot back in the bathroom: Kunkun on the right stares at that same residue patch, eyes widening slightly; Xiaoyu on the left rests his finger under the narrow teal window. Her lips stay closed; a small nasal breath is the only vocal sound."
+     ],
+     [
+      7.0,
+      "the narrow teal window expands from its slit into a wide teaching panel opening left and right, both gazes still locked on the residue patch; the panel hum rises and holds to the end."
+     ]
+    ],
+    "dlg": [
+     [
+      2,
+      "the explainer boy (S1)",
+      "vo",
+      "够不到牙缝，",
+      ""
+     ],
+     [
+      3,
+      "the explainer boy (S1)",
+      "vo",
+      "到处都是死角。",
+      ""
+     ]
+    ],
+    "snd": "Crisp strokes fade as the worn brush lifts away, a faint tick follows the loosened residue fleck, a small nasal breath marks Kunkun's discovery, and the display-window hum rises gently as the panel expands."
+   },
+   "h3_prompt_file": "edit/ref2v/pass_prompts_kf/c03b_prompt.txt",
+   "sd": {
+    "teaching": false,
+    "cast": [
+     "K",
+     "X"
+    ],
+    "sheets": [
+     "K",
+     "X"
+    ],
+    "goal": "生成一段3D潮玩风格口腔科普动画教学片段：旧刷头刷后毛束间残留菌斑的特写，切回浴室困困发现残留斑，展示窗展开成宽教学面板。",
+    "first": "教学特写：外翻旧刷头刚触及同一处菌斑起点，同角度、同路线。",
+    "kf": [
+     "两束向外卷曲的毛束之间残留明显缺口，刷过处变淡、未刷处保持淡色残留。",
+     "旧刷移开，残留停在牙齿上的同一位置。",
+     "回到浴室固定双人中景：困困在右盯着残留斑，旧刷持于胸下；小雨在左，手指搭在窄青色展示窗下。",
+     "窄青色展示窗从缝隙展开成宽教学面板，向左右张开。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，旧刷在菌斑上停一拍。",
+     "阶段一（约第2秒）：两束毛束间的缺口残留明显，刷过处变淡、未刷处保持；小雨在画面外用普通话旁白：{够不到牙缝，}",
+     "阶段二（约第3秒）：旧刷移开，残留停在原位；他旁白：{到处都是死角。}",
+     "阶段三（约第5秒）：切回浴室双人中景，困困盯着残留斑眼睛微微睁大，旧刷持于胸下；她全程闭唇，只发出一次轻微鼻息。小雨手指搭在窄窗下沿。",
+     "阶段四（约第7秒）：窄青窗从缝隙展开成宽教学面板，左右张开，两人目光仍锁定残留斑。",
+     "结束时：定格在面板展开状态直到结束。"
+    ],
+    "keep": "保持困困与小雨的身份与服装、教学牙模型与残留斑位置、浴室布局、展示窗形态变化方向稳定。",
+    "sound": "声音：<清脆摩擦声>随旧刷抬起渐弱；<轻微滴答声>伴随松动的残留颗粒；困困<小鼻息>一次；面板展开时<轻微电流嗡鸣>升起并持续到结束；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c04a",
+   "grid": "D",
+   "cells": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05"
+   ],
+   "kfs": [
+    [
+     "D01",
+     0
+    ],
+    [
+     "D02",
+     48
+    ],
+    [
+     "D03",
+     106
+    ],
+    [
+     "D04",
+     202
+    ],
+    [
+     "D05",
+     221
+    ]
+   ],
+   "sheets": [],
+   "voices": [
+    "xiaoyu"
+   ],
+   "cuts": [
+    2.0,
+    4.4,
+    8.4,
+    9.2
+   ],
+   "subtitle": "菌斑天天刷不干净，先是牙龈红肿、出血、口臭；再钙化变成牙结石，刷牙刷不掉，只能洗牙；",
+   "expect": "菌斑天天刷不干净，先是牙龈红肿、出血、口臭；再钙化变成牙结石，刷牙刷不掉，只能洗牙；",
+   "seed_override": {},
+   "h3": {
+    "s1": "the translucent teal light-screen shared by <Picture 1> through <Picture 4>, a floating teaching panel with bordered sections, no arrows and no sequence indicators",
+    "story": "The light-screen walks through the first consequences of plaque panel by panel while the explainer boy (S1) explains in an off-screen voiceover, opening on the panel state the previous clip expanded into.",
+    "anchors": [
+     [
+      "D02",
+      2,
+      "one short stretch of gum edge turning locally red and slightly swollen, surrounding tissue still pale pink, the swelling gentle"
+     ],
+     [
+      "D03",
+      3,
+      "hardened yellow-brown deposits sitting at the tooth neck, leaving clear space for a later professional-cleaning annotation"
+     ],
+     [
+      "D04",
+      4,
+      "the panel pulling back to the overview, all sections side by side with clear borders while the periodontal cross-section panel brightens"
+     ],
+     [
+      "D05",
+      5,
+      "the periodontal teaching cross-section: the complete crown over a root embraced by supporting bone, pink gum edge and bone border distinguishable"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame, the light-screen close-up locked on the molar with its plaque patch."
+     ],
+     [
+      2.0,
+      "the same tooth holds its shape while one short stretch of gum edge turns locally red and slightly swollen, surrounding tissue still pale pink."
+     ],
+     [
+      4.4,
+      "the panel border slides to the next section: hardened yellow-brown deposits sit at the tooth neck, leaving clear space for a later annotation."
+     ],
+     [
+      8.4,
+      "the panel pulls back to the overview, all sections side by side with clear borders while the periodontal cross-section panel brightens; the voiceover takes one breath pause here."
+     ],
+     [
+      9.2,
+      "the periodontal teaching cross-section lights up: the complete crown over a root embraced by supporting bone. The clip ends on this panel state."
+     ]
+    ],
+    "dlg": [
+     [
+      1,
+      "the explainer boy (S1)",
+      "vo",
+      "菌斑天天刷不干净，",
+      ""
+     ],
+     [
+      2,
+      "the explainer boy (S1)",
+      "vo",
+      "先是牙龈红肿、出血、口臭；",
+      ""
+     ],
+     [
+      3,
+      "the explainer boy (S1)",
+      "vo",
+      "再钙化变成牙结石，刷牙刷不掉，只能洗牙；",
+      ""
+     ]
+    ],
+    "snd": "A low light-screen hum persists under every teaching panel, shifting softly in pitch as each section lights up, with a breath pause over the overview and the hum steadying on the periodontal panel."
+   },
+   "sd": {
+    "teaching": true,
+    "cast": [],
+    "sheets": [],
+    "goal": "生成一段3D潮玩风格口腔科普动画教学片段：青色半透明光屏逐栏演示菌斑堆积的初期后果，男孩小雨画外音解说。全程镜头缓慢运动、面板内容持续动态变化，任何一秒都不静止。",
+    "first": "光屏特写机位极缓推近：完整磨牙，紧贴粉色牙龈线有一小块乳白色菌斑，斑块边缘正在缓慢加深晕开。",
+    "kf": [
+     "一小段龈缘正在局部变红，红色范围自中间向两侧缓慢扩散，周围组织仍为淡粉色。",
+     "牙颈部硬化的黄褐色沉积正在增厚，沉积物表面有光泽缓慢流动，为后续标注留出清晰空间。",
+     "面板拉回总览，各栏并排、边框清晰，牙周剖面栏正在亮起，淡青色扫描线自上而下扫过。",
+     "牙周教学剖面：完整牙冠之下是被支持骨包裹的牙根，骨小梁纹理随光效缓缓流动，粉色龈缘脉动一次。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，镜头极缓推近磨牙，菌斑斑块边缘缓慢加深晕开。",
+     "阶段一（约第2秒）：一小段龈缘局部变红，红色范围缓慢向两侧扩散，周围仍淡粉；小雨在画面外用普通话旁白：{菌斑天天刷不干净，}",
+     "阶段二（约第4-5秒）：面板边框横向滑到下一栏，牙颈部黄褐沉积逐渐增厚、表面光泽流动；他旁白：{先是牙龈红肿、出血、口臭；}",
+     "阶段三（约第8秒）：面板拉回总览，各栏并排边框清晰，牙周剖面栏亮起，淡青色扫描线自上而下扫过；解说在此有一次呼吸停顿。",
+     "阶段四（约第9秒）：牙周教学剖面完全亮起，牙冠与被骨包裹的牙根清晰可辨，骨小梁纹理随光效缓缓流动，龈缘脉动一次；他旁白：{再钙化变成牙结石，刷牙刷不掉，只能洗牙；}",
+     "结束时：牙周剖面上光效持续流动，镜头极缓拉远收尾，最后一帧仍在运动中。全程无人物出镜，无口型，面板无箭头无序号。"
+    ],
+    "keep": "保持光屏面板结构与边框、牙齿与牙龈的形态和颜色、栏位推进方向、机位运动方向稳定；全程没有任何超过一秒的完全静止画面。",
+    "sound": "声音：<低沉的光屏嗡鸣>贯穿每一栏，各栏亮起时音调轻变并伴随<轻微扫描音>；总览处一次<呼吸停顿>；牙周栏亮起时嗡鸣回稳；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c04b",
+   "grid": "D",
+   "cells": [
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "kfs": [
+    [
+     "D05",
+     0
+    ],
+    [
+     "D06",
+     38
+    ],
+    [
+     "D07",
+     77
+    ],
+    [
+     "D08",
+     120
+    ],
+    [
+     "D09",
+     182
+    ]
+   ],
+   "sheets": [
+    "K"
+   ],
+   "voices": [
+    "xiaoyu",
+    "kunkun"
+   ],
+   "cuts": [
+    1.6,
+    3.2,
+    5.0,
+    7.6
+   ],
+   "subtitle": "拖久了还会萎缩、松动、长蛀牙。一支旧牙刷，能惹出这么大麻烦！",
+   "expect": "拖久了还会萎缩、松动、长蛀牙。一支旧牙刷，能惹出这么大麻烦！",
+   "seed_override": {},
+   "h3": {
+    "s1": "the translucent teal light-screen carrying the periodontal teaching cross-section and the chewing-surface cavity section, then the real bathroom for the final two shots",
+    "story": "The light-screen shows the bone recession and cavity while the explainer boy (S1) finishes the warning in an off-screen voiceover; Kunkun looks down at her own splayed brush and exclaims on-screen.",
+    "anchors": [
+     [
+      "D06",
+      2,
+      "in the same cross-section the local supporting-bone edge sits lower than the baseline while the root stays inside the tissue"
+     ],
+     [
+      "D07",
+      3,
+      "another panel section: the molar's chewing surface with one small pit-fissure cavity"
+     ],
+     [
+      "D08",
+      4,
+      "the frame back in the real bathroom: Kunkun on the middle-right, eyes moving from the blurred light-screen down to her own fanned bristles, expression restrained"
+     ],
+     [
+      "D09",
+      5,
+      "her right hand lowering the brush handle to her waist side, the gray sleeve leaving her chest, the light-screen still blurred behind"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame, the lit periodontal panel holding steady."
+     ],
+     [
+      1.6,
+      "in the same cross-section the local supporting-bone edge sits lower than the baseline while the root stays inside the tissue, no loosening performance."
+     ],
+     [
+      3.2,
+      "another panel section shows the molar's chewing surface with one small pit-fissure cavity; a small hollow ping marks the reveal."
+     ],
+     [
+      5.0,
+      "the frame cuts back to the real bathroom: Kunkun's eyes move from the blurred light-screen down to her own fanned bristles, expression restrained. She then looks up slightly, lips moving."
+     ],
+     [
+      7.6,
+      "her right hand lowers the brush handle to her waist side, the gray sleeve leaving her chest, Xiaoyu's position off-screen left and the light-screen still blurred behind."
+     ]
+    ],
+    "dlg": [
+     [
+      2,
+      "the explainer boy (S1)",
+      "vo",
+      "拖久了还会萎缩、",
+      ""
+     ],
+     [
+      3,
+      "the explainer boy (S1)",
+      "vo",
+      "松动、长蛀牙。",
+      ""
+     ],
+     [
+      4,
+      "Kunkun (S2)",
+      "on",
+      "一支旧牙刷，",
+      ""
+     ],
+     [
+      5,
+      "Kunkun (S2)",
+      "on",
+      "能惹出这么大麻烦！",
+      "The exclamation continues seamlessly across the cut."
+     ]
+    ],
+    "snd": "The light-screen hum shifts down to the cross-section panel, a small hollow ping marks the cavity reveal, then the hum cuts when the frame returns to the bathroom, leaving a small nasal inhale and the faint creak of a brush handle squeezed in her grip."
+   },
+   "sd": {
+    "teaching": true,
+    "cast": [
+     "K"
+    ],
+    "sheets": [
+     "K"
+    ],
+    "goal": "生成一段3D潮玩风格口腔科普动画教学片段：光屏继续演示骨吸收与蛀牙，切回浴室困困看着自己外翻的刷毛画内惊呼。",
+    "first": "亮起的牙周教学剖面：完整牙冠之下是被支持骨包裹的牙根，粉色龈缘与骨边界可辨。",
+    "kf": [
+     "同一剖面中，局部支持骨边缘低于基线，牙根仍留在组织内。",
+     "另一栏显示磨牙咬合面上一个小窝沟蛀洞。",
+     "切回真实浴室：困困在中右位置，视线从虚化的光屏下移到自己外翻的刷毛，表情克制。",
+     "她右手把刷柄垂放到腰侧，灰色袖子离开胸前，光屏仍虚化在背景。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，亮起的牙周剖面保持稳定。",
+     "阶段一（约第1-2秒）：同一剖面中局部支持骨边缘下沉，牙根仍在组织内，不做松动的表演；小雨在画面外用普通话旁白：{拖久了还会萎缩、}",
+     "阶段二（约第3秒）：另一栏显示咬合面小窝沟蛀洞；他旁白：{松动、长蛀牙。}",
+     "阶段三（约第5秒）：切回真实浴室，困困视线从虚化光屏下移到自己外翻刷毛，表情克制，随后微微抬头、嘴唇开始动。",
+     "阶段四（约第7-8秒）：她右手把刷柄垂放到腰侧，灰袖离开胸前；她用自然的普通话画内说：{一支旧牙刷，}",
+     "阶段五（收尾）：她画内继续说：{能惹出这么大麻烦！}感叹跨切镜连续。",
+     "结束时：定格在垂柄状态，光屏虚化在背景。"
+    ],
+    "keep": "保持困困的身份与服装、光屏剖面与蛀洞栏结构、浴室布局与虚化层次稳定；全片只有困困一个画内人物，小雨只出声不出镜。",
+    "sound": "声音：<光屏嗡鸣>转入剖面栏；<小空洞叮声>一次标记蛀洞揭示；切回浴室时嗡鸣切断，留下<小鼻息>和<刷柄被握紧的轻微吱声>；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c05a",
+   "grid": "E",
+   "cells": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+   ],
+   "kfs": [
+    [
+     "E01",
+     0
+    ],
+    [
+     "E02",
+     58
+    ],
+    [
+     "E03",
+     120
+    ],
+    [
+     "E04",
+     158
+    ],
+    [
+     "E05",
+     202
+    ]
+   ],
+   "sheets": [
+    "X"
+   ],
+   "voices": [
+    "xiaoyu"
+   ],
+   "cuts": [
+    2.4,
+    5.0,
+    6.6,
+    8.4
+   ],
+   "subtitle": "一般 3 个月换一次；刷毛一变形、变色，立刻换。平时刷头朝上、保持干燥，",
+   "expect": "一般 3 个月换一次；刷毛一变形、变色，立刻换。平时刷头朝上、保持干燥，",
+   "seed_override": {},
+   "h3": {
+    "s1": "the warm collectible-toy bathroom with the translucent teal demonstration window over the left half and an open brush cup on the counter, lit by creamy morning light from the upper left",
+    "story": "Over the demonstration window, the explainer boy (S1) explains in an off-screen voiceover how often to replace a brush and how to store it.",
+    "anchors": [
+     [
+      "E02",
+      2,
+      "the close-up inside the window showing the old brush with clearly fanned splayed tips, white handle and teal grip readable"
+     ],
+     [
+      "E03",
+      3,
+      "the worn old brush on the left and an independent new brush with neat soft tufts on the right, handle colors kept"
+     ],
+     [
+      "E04",
+      4,
+      "the demonstration brush handle hovering above the open cup, bristles up, one water drop sliding along the handle"
+     ],
+     [
+      "E05",
+      5,
+      "the demo brush settled into the cup, the wet bristle head unobstructed above the cup mouth, counter pale and light direction consistent"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame, Xiaoyu's palm presenting the blank calendar area of the window, no numbers on screen."
+     ],
+     [
+      2.4,
+      "the close-up inside the window shows the old brush with clearly fanned splayed tips, white handle and teal grip readable."
+     ],
+     [
+      5.0,
+      "the worn old brush on the left and an independent new brush with neat soft tufts on the right, handle colors kept."
+     ],
+     [
+      6.6,
+      "the demonstration brush handle hovers above the open cup, bristles up, one water drop sliding along the handle from its recent rinse."
+     ],
+     [
+      8.4,
+      "the demo brush settles into the cup, the wet bristle head unobstructed above the cup mouth; the clip ends on the brush standing head-up in the cup."
+     ]
+    ],
+    "dlg": [
+     [
+      1,
+      "the explainer boy (S1)",
+      "vo",
+      "一般 3 个月换一次；",
+      ""
+     ],
+     [
+      2,
+      "the explainer boy (S1)",
+      "vo",
+      "刷毛一变形、变色，立刻换。",
+      ""
+     ],
+     [
+      3,
+      "the explainer boy (S1)",
+      "vo",
+      "平时刷头朝上、",
+      ""
+     ],
+     [
+      4,
+      "the explainer boy (S1)",
+      "vo",
+      "保持干燥，",
+      ""
+     ]
+    ],
+    "snd": "One water drop ticks along the demo handle; the demo brush settles into the cup with a soft ceramic clink; quiet bathroom room tone holds under the explanation."
+   },
+   "sd": {
+    "teaching": false,
+    "cast": [
+     "X",
+     "K"
+    ],
+    "sheets": [
+     "X",
+     "K"
+    ],
+    "goal": "生成一段3D潮玩风格口腔科普动画片段：小雨在演示窗前讲解换牙刷周期与存放方式，演示刷落进敞口杯刷头朝上。全片最重要的要求：镜头全程做缓慢连续的推近、横移、后拉组合运动，任何时刻都不得固定机位，不得停顿超过一秒；所有道具同时保持水珠滑动、涟漪扩散、刷毛微颤等持续微动作。",
+    "first": "小雨摊开手掌展示演示窗的空白日历区域，手掌正在缓慢摊开的过程中；右侧可见困困仍把旧刷持在腰侧，刷毛微微颤动。",
+    "kf": [
+     "窗内特写机位极缓推近：旧刷刷尖明显外翻散开，刷尖上的残余水膜正在缓慢收缩，一根毛尖轻微颤动。",
+     "磨损旧刷在左、独立的新刷整齐软毛在右，刷柄颜色保留；两把刷柄上的水珠各自缓慢滑落。",
+     "演示刷柄悬在敞口杯上方，刷头朝上，一颗水珠正沿柄滑落，刷毛残余颤动。",
+     "演示刷落座杯中，湿刷头无遮挡地露在杯口上方，杯口水面涟漪一圈圈扩散，台面浅色、光线方向一致。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，小雨摊掌展示窗内空白日历区，窗内不出现数字，镜头极缓推近。",
+     "阶段一（约第2-3秒）：窗内特写旧刷外翻散开的刷尖，残余水膜缓慢收缩、毛尖轻颤；小雨在画面外用普通话旁白：{一般 3 个月换一次；}",
+     "阶段二（约第5秒）：旧刷在左、新刷在右并排，两把刷柄上的水珠各自缓慢滑落；他旁白：{刷毛一变形、变色，立刻换。}",
+     "阶段三（约第6-7秒）：演示刷柄悬在敞口杯上方刷头朝上，一颗水珠沿柄滑落、刷毛残余颤动；他旁白：{平时刷头朝上、}",
+     "阶段四（约第8秒）：演示刷落进杯中，刷头朝上无遮挡，杯口水面泛开一圈圈涟漪；他旁白：{保持干燥，}",
+     "结束时：刷头朝上立于杯中，杯口涟漪持续扩散，镜头极缓推近刷头直到最后一帧。"
+    ],
+    "keep": "全程只有小雨和困困两个角色出现，不出现任何其他人物或小孩；保持小雨与困困的身份与服装、新旧刷结构与柄色、演示窗与杯的位置、晨光方向稳定；全程没有任何超过一秒的完全静止画面。",
+    "sound": "声音：<一颗水珠沿柄滴答滑落>；演示刷落杯<轻瓷碰响>；杯口<细小水声>；安静浴室底噪垫底；全程无背景音乐；画面不显示字幕。"
+   }
+  },
+  {
+   "name": "c05b",
+   "grid": "E",
+   "cells": [
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09"
+   ],
+   "kfs": [
+    [
+     "E05",
+     0
+    ],
+    [
+     "E06",
+     38
+    ],
+    [
+     "E07",
+     96
+    ],
+    [
+     "E08",
+     154
+    ],
+    [
+     "E09",
+     197
+    ]
+   ],
+   "sheets": [
+    "K",
+    "X"
+   ],
+   "voices": [
+    "xiaoyu",
+    "kunkun"
+   ],
+   "cuts": [
+    1.6,
+    4.0,
+    6.4,
+    8.2
+   ],
+   "subtitle": "感冒好了也换一支，用巴氏轻压，刷毛更耐用。定期换牙刷，牙齿才安全！",
+   "expect": "感冒好了也换一支，用巴氏轻压，刷毛更耐用。定期换牙刷，牙齿才安全！",
+   "seed_override": {
+    "4": "20261123",
+    "25": "20261123"
+   },
+   "h3": {
+    "s1": "the same warm bathroom with the open waste bin outside the sink on the floor and the clean counter; the demonstration window fades back to the real bathroom at the start",
+    "story": "As the window fades, the explainer boy (S1) finishes the storage advice in an off-screen voiceover; Kunkun retires the old brush into the bin, picks up the new brush and closes the film on-screen.",
+    "anchors": [
+     [
+      "E06",
+      2,
+      "a waist-level medium close-up: Kunkun moving the old brush down over the open waste bin outside the sink, bin on the floor"
+     ],
+     [
+      "E07",
+      3,
+      "her gray-sleeved fingertips open above the bin while the old brush is already inside, tufts still splayed, her right hand clearly empty"
+     ],
+     [
+      "E08",
+      4,
+      "her empty right hand picking up the separate new brush from the clean counter, bristles far from bin and floor"
+     ],
+     [
+      "E09",
+      5,
+      "the fixed two-shot: Xiaoyu standing left, Kunkun right holding the new brush at chest height, smiling with a small nod, the lower third kept clear for later on-screen text"
+     ]
+    ],
+    "shots": [
+     [
+      null,
+      "The video opens from the anchored first frame, the demonstration window fading away back to the real bathroom."
+     ],
+     [
+      1.6,
+      "a waist-level medium close-up: Kunkun moves the old brush down over the open waste bin outside the sink, bin on the floor."
+     ],
+     [
+      4.0,
+      "her gray-sleeved fingertips open above the bin while the old brush is already inside, tufts still splayed, her right hand clearly empty; the old brush gives a soft plastic rattle in the bin."
+     ],
+     [
+      6.4,
+      "her empty right hand picks up the separate new brush from the clean counter, bristles far from bin and floor; her lips move."
+     ],
+     [
+      8.2,
+      "the fixed two-shot: Xiaoyu stands left, Kunkun right holding the new brush at chest height, smiling with a small nod; the room tone fades slightly under the closing hold."
+     ]
+    ],
+    "dlg": [
+     [
+      2,
+      "the explainer boy (S1)",
+      "vo",
+      "感冒好了也换一支，",
+      ""
+     ],
+     [
+      3,
+      "the explainer boy (S1)",
+      "vo",
+      "用巴氏轻压，刷毛更耐用。",
+      ""
+     ],
+     [
+      4,
+      "Kunkun (S2)",
+      "on",
+      "定期换牙刷，",
+      ""
+     ],
+     [
+      5,
+      "Kunkun (S2)",
+      "on",
+      "牙齿才安全！",
+      "The line continues seamlessly across the cut into the closing two-shot."
+     ]
+    ],
+    "snd": "The window hum decays to plain room tone as the frame fades back; the old brush rattles into the bin with a soft plastic thud; the new brush is picked up with a clean bristle flick; the room tone fades slightly under the closing line."
+   },
+   "sd": {
+    "teaching": false,
+    "cast": [
+     "K",
+     "X"
+    ],
+    "sheets": [
+     "K",
+     "X"
+    ],
+    "goal": "生成一段3D潮玩风格口腔科普动画收尾片段：演示窗淡出回到真实浴室，困困把旧刷丢进垃圾桶、拿起新刷，画内收尾宣言。",
+    "first": "演示刷刷头朝上立在杯中，演示窗边框淡出回到真实浴室。",
+    "kf": [
+     "腰平中近景：困困把旧刷向下移到水槽外敞口垃圾桶上方，桶放在地上。",
+     "灰袖指尖在桶上方张开，旧刷已落入桶内、刷毛仍散开，她的右手明显空了。",
+     "空出的右手从干净台面拿起独立的新刷，刷毛远离桶和地面。",
+     "固定双人镜头：小雨站左，困困在右把新刷举到胸前高度，微笑轻点头，画面下三分之一留白。"
+    ],
+    "beats": [
+     "开始时：画面从@图片1定义的首帧开始，演示窗淡出回到真实浴室。",
+     "阶段一（约第1-2秒）：腰平中近景，困困把旧刷移到敞口垃圾桶上方；小雨在画面外用普通话旁白：{感冒好了也换一支，}",
+     "阶段二（约第4秒）：指尖张开，旧刷落入桶内发出<软塑料磕碰声>，刷毛仍散开，右手空了；他旁白：{用巴氏轻压，刷毛更耐用。}",
+     "阶段三（约第6秒）：空出的右手从台面拿起独立新刷，刷毛远离桶和地面；她的嘴唇开始动。",
+     "阶段四（约第8秒）：固定双人镜头，小雨站左、困困举新刷于胸前微笑轻点头；她用自然的普通话画内说：{定期换牙刷，}",
+     "阶段五（收尾）：她画内继续说：{牙齿才安全！}台词跨切镜连续进入收尾双人镜头。",
+     "结束时：定格在双人收尾状态，画面下三分之一保持干净留白。"
+    ],
+    "keep": "保持困困与小雨的身份与服装、旧刷与新刷的结构、垃圾桶位置、双人站位与晨光方向稳定。",
+    "sound": "声音：<展示窗嗡鸣>衰减回纯浴室底噪；旧刷落桶<软塑料磕碰声>一次；拿起新刷<干净的刷毛轻弹声>；收尾台词下底噪轻退；全程无背景音乐；画面不显示字幕。"
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "c01a": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A01.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A02.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A03.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A04.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A05.png",
+   "@图片6": "D:/AI/task/refs/characters/kunkun/Sheet_官方设计.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/kunkun/音色_去背景.wav"
+  }
+ },
+ "c01b": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A05.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A06.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A07.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A08.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\A09.png",
+   "@图片6": "D:/AI/task/refs/characters/kunkun/Sheet_官方设计.png",
+   "@图片7": "D:/AI/task/refs/characters/xiaoyu/Sheet_官方设计.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav"
+  }
+ },
+ "c02a": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B01.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B02.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B03.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B04.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B05.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav"
+  }
+ },
+ "c02b": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B05.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B06.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B07.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B08.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\B09.png",
+   "@图片6": "D:/AI/task/refs/characters/xiaoyu/Sheet_官方设计.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav"
+  }
+ },
+ "c03a": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C01.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C02.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C03.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C04.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C05.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav"
+  }
+ },
+ "c03b": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C05.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C06.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C07.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C08.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\C09.png",
+   "@图片6": "D:/AI/task/refs/characters/kunkun/Sheet_官方设计.png",
+   "@图片7": "D:/AI/task/refs/characters/xiaoyu/Sheet_官方设计.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav"
+  }
+ },
+ "c04a": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D01.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D02.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D03.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D04.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D05.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav"
+  }
+ },
+ "c04b": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D05.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D06.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D07.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D08.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\D09.png",
+   "@图片6": "D:/AI/task/refs/characters/kunkun/Sheet_官方设计.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav",
+   "@音频2": "D:/AI/task/refs/characters/kunkun/音色_去背景.wav"
+  }
+ },
+ "c05a": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E01.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E02.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E03.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E04.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E05.png",
+   "@图片6": "D:/AI/task/refs/characters/xiaoyu/Sheet_官方设计.png",
+   "@图片7": "D:/AI/task/refs/characters/kunkun/Sheet_官方设计.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav"
+  }
+ },
+ "c05b": {
+  "images": {
+   "@图片1": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E05.png",
+   "@图片2": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E06.png",
+   "@图片3": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E07.png",
+   "@图片4": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E08.png",
+   "@图片5": "D:\\AI\\task\\task1 科普解说\\ZCode_生成交接_2026-11-22\\单格\\E09.png",
+   "@图片6": "D:/AI/task/refs/characters/kunkun/Sheet_官方设计.png",
+   "@图片7": "D:/AI/task/refs/characters/xiaoyu/Sheet_官方设计.png"
+  },
+  "audios": {
+   "@音频1": "D:/AI/task/refs/characters/xiaoyu/音色_去背景.wav",
+   "@音频2": "D:/AI/task/refs/characters/kunkun/音色_去背景.wav"
+  }
+ }
+}

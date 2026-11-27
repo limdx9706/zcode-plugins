@@ -20,6 +20,7 @@ Pin a branch or tag when needed: `limdx9706/zcode-plugins@main`.
 | [`alipay-mini`](./alipay-mini) | Drives the Alipay mini program CLI (`minidev`) — build without the IDE, dev server, device preview/debug, upload, submit for review, version management | Node/npm, `minidev` installed globally, machine authorized via `minidev login` or an identity key |
 | [`aliyun-devops`](./aliyun-devops) | Drives the Yunxiao (云效) CLI — Flow pipelines and logs, AppStack deploys, Codeup repos and MRs, Projex work items and effort hours, packages, tests. Covers all 441 `aliyun devops` subcommands | Alibaba Cloud CLI with the `aliyun-cli-devops` plugin, Yunxiao personal access token (`~/.yunxiao_env`) |
 | [`wiztree`](./wiztree) | Drives the local WizTree disk analyzer — scan drives/folders, export CSV and treemap PNG, locate large files and duplicates, plan safe cleanup | Windows, WizTree 4.x (winget or portable), Administrator rights recommended for full scans |
+| [`ninegrid-pipeline`](./ninegrid-pipeline) | End-to-end short-video pipeline — nine-grid storyboard, local H3 preview, Seedance 2.5 (LibTV) 480P + local upscale, FableCut edit with frame-level QC gates | ComfyUI (H3) with a venv, `libtv` CLI logged in, ffmpeg, FableCut editor server, Python with torch for upscaling |
 
 ## Layout
 

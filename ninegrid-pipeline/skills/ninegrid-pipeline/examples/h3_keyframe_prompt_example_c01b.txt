@@ -1,0 +1,35 @@
+subject_definitions:
+<Subject 1> is the warm collectible-toy bathroom with its long cream counter and inset basin, wall-mounted chrome faucet, mint-green tiled lower wall and cream upper wall, wooden-framed mirror, towel rail and soap bottle.
+<Subject 2> is the collectible-figure girl Kunkun, chestnut bob and full bangs, large droopy brown eyes, pink round blush, beige-grey hoodie with drawstrings, matching cuffed sweatpants, cream sneakers, identity locked by <Picture 1>.
+<Subject 3> is the collectible-figure boy Xiaoyu, orange transparent bottle helmet half-filled with orange liquid, white bottle cap with red plush trim, navy star-shaped eyes, red polka-dot overall shorts with the orange 雨 badge, white T-shirt, red socks, orange-yellow shoes, identity locked by <Picture 2>.
+<Picture 1> and <Picture 2> are the identity reference sheets for the on-screen characters, locking face, hair, body and outfit.
+Keyframe locks: the five storyboard cells A05@0, A06@38, A07@96, A08@154, A09@197 are pixel-anchored at frames 0, 38, 96, 154, 197 respectively, one cell per story beat.
+<Audio 1> is the voice-timbre reference for the first speaking role (S1), a clean Mandarin boy vocal.
+
+summary:
+[reference generation + audio reference] The target video is a 10-second 3D collectible-figure animation clip. Opening on the cracked left wall, the tiles burst and Xiaoyu springs through the opening, lands on the ledge and questions Kunkun, whose sleeve sweeps past the lens before an over-shoulder close-up lands on the splayed tufts. The five storyboard cells are pixel-keyframe-locked at frames A05@0, A06@38, A07@96, A08@154, A09@197; <Audio 1> is the voice-timbre reference for (S1), not a copied signal.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]–[Shot 5]): fully_preserved - scene, lighting and prop positions are retained.
+Cell A06 (keyframe-locked at frame 38, [Shot 2]): fully_preserved - viewpoint and placement follow the cell pixels.
+Cell A07 (keyframe-locked at frame 96, [Shot 3]): fully_preserved - viewpoint and placement follow the cell pixels.
+Cell A08 (keyframe-locked at frame 154, [Shot 4]): fully_preserved - viewpoint and placement follow the cell pixels.
+Cell A09 (keyframe-locked at frame 197, [Shot 5]): fully_preserved - viewpoint and placement follow the cell pixels.
+<Picture 1> and <Picture 2>: fully_preserved - identity references.
+<Audio 1>: reference - (S1) follows its timbre without copying the signal.
+
+detailed_description:
+The target video is a soft 3D collectible-figure animation with rounded forms, clean specular materials and creamy morning light from the upper left.
+[Shot 1] The video opens from the anchored first frame: the cracks lengthen and link, a few grout lines pop, small grit dusts down from the seams while Kunkun stands on the right, wrist frozen mid-lift, eyes locked on the wall.
+[Shot 2] At 00:01.60, several tiles burst forward and to the right in a single beat, shards clattering onto the counter and a puff of dust rolling out; Xiaoyu is already through the opening mid-air, body leaning forward, shoes off the counter, one open palm thrust toward Kunkun, whose shoulder flinches.
+Xiaoyu (S1) says on-screen in their referenced timbre, lip movement matching every syllable: <d>[Chinese] 困困，</d> The shout is interrupted by the cut and <scenetrans> continues seamlessly across the cut.
+[Shot 3] At 00:04.00, both yellow shoes land together on the solid left ledge, knees bending once, palm still raised; debris ticks settle around the fresh opening.
+Xiaoyu (S1) says on-screen in their referenced timbre, lip movement matching every syllable: <d>[Chinese] 洗干净了，</d>
+[Shot 4] At 00:06.40, from behind Kunkun's right shoulder her gray sleeve sweeps close past the lens, then slides away to reveal the central old brush and Xiaoyu's raised palm behind it.
+Xiaoyu (S1) says in an off-screen voiceover: <d>[Chinese] 它就真的还能</d> while the visible characters keep their lips closed.
+[Shot 5] At 00:08.20, an over-shoulder close-up: his hand enters from the left edge and leads the eye to the two right-falling splayed bristle tufts on the wet brush; both mouths stay out of frame.
+Xiaoyu (S1) says in an off-screen voiceover: <d>[Chinese] 刷干净牙吗？</d> while the visible characters keep their lips closed.
+
+overall_soundscape: Short grout pops open the clip over quiet room tone, then one sharp tile burst with shards clattering across the counter and a soft dust thump. Sneakers squeak once on the counter edge as the boy lands, debris ticks settle, fabric sweeps past the lens, and quiet bathroom room tone closes with one last water drip.
+
+non_diegetic_music: N/A

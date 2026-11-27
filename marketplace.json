@@ -60,6 +60,20 @@
       },
       "category": "utilities",
       "icon": "./wiztree/assets/icon-256.png"
+    },
+    {
+      "name": "ninegrid-pipeline",
+      "source": "./ninegrid-pipeline",
+      "version": "0.1.0",
+      "description": "End-to-end short-video pipeline: script → nine-grid storyboard → local H3 fast preview → Seedance 2.5 (LibTV) 480P + local upscale → FableCut edit, with frame-level QC gates and a config-driven script set.",
+      "displayName": "Nine-grid Video Pipeline",
+      "displayName_i18n": {
+        "zh-CN": "九宫格视频流水线"
+      },
+      "description_i18n": {
+        "zh-CN": "从剧本到成片的四步短视频流水线：九宫格分镜 → 本地 H3 快速出样片 → Seedance 2.5（LibTV）480P + 本地超分 → FableCut 剪辑，带逐帧质检闸门与配置驱动的脚本套件。"
+      },
+      "category": "video"
     }
   ]
 }
