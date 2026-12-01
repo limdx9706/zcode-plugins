@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# PreToolUse(Write|Edit|ApplyPatch) — before editing a Markdown document, inject the delivery rule.
+# Injection only: it never blocks. Throttle: once per session per 30 minutes, each conversation
+# has its own window (key = sessionId from the stdin payload).
+input=$(cat)
+
+fp=$(printf '%s' "$input" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+case "$fp" in
+  *.md|*.MD|*.markdown|*.mdx|*.MDX) ;;
+  *) exit 0 ;;
+esac
+
+sid=$(printf '%s' "$input" | sed -n 's/.*"sessionId"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+[ -z "$sid" ] && sid="${CLAUDE_SESSION_ID:-}"
+[ -z "$sid" ] && sid="nosession"
+
+marker="/tmp/zcode-md-reminder.${sid}"
+now=$(date +%s)
+if [ -f "$marker" ]; then
+  last=$(stat -f %m "$marker" 2>/dev/null || stat -c %Y "$marker" 2>/dev/null || echo 0)
+  [ $((now - last)) -lt 1800 ] && exit 0
+fi
+touch "$marker"
+
+printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Every document and memory edit must follow the skill `no-negative-echo`. Load it before editing. Write only the accepted final state: no rejected alternatives, no strikethrough, no explanation of what it is not. Before finishing, check the whole file as a reader who never saw the session — can they act on it directly?"}}'
+exit 0

@@ -5,11 +5,8 @@
 | 钩子 | 触发时机 | 行为 |
 | --- | --- | --- |
 | `pre-write-reminder` | `Write` / `Edit` / `ApplyPatch` | 提醒：先读代码、能复用不重写、改完真验证（每会话 30 分钟） |
-| `skill-loaded-marker` | `Skill` | 记录某个 skill 已被加载（写标记文件） |
-| `md-skill-gate` | 编辑 `*.md` | 未加载 `no-negative-echo` 就**拒绝**（标记 30 分钟内有效） |
-| `browser-skill-gate` | 任何 `*browser_*` 工具 | 未加载 `playwright-best-practices` 就**拒绝**（标记 30 分钟内有效） |
-| `residue-guard` | 写 Markdown | 写入内容带删除线/词表短语就**拒绝** |
-| `residue-postcheck` | 写完 Markdown | 把漏过的残留行注入到会话 |
+| `md-skill-reminder` | 编辑 `*.md` | 提醒按 `no-negative-echo` 写：只写最终状态（每会话 30 分钟） |
+| `browser-skill-reminder` | 任何 `*browser_*` 工具 | 提醒按 `playwright-best-practices` 执行、走真实 UI（每次调用） |
 
 ## 安装
 
@@ -19,8 +16,8 @@ cp hooks/*.sh.example ~/.zcode/hooks/
 cd ~/.zcode/hooks && for f in *.sh.example; do mv "$f" "${f%.example}"; done
 ```
 
-四条都注册在 `<repo>/.zcode/config.json`（项目级）：两条 gate 必须和 `Skill` 标记钩子在同一作用域，
-因为用户级钩子对内置工具不触发。项目级钩子需要一次性授权：
+浏览器那条注册到 `~/.zcode/cli/config.json`（用户级，matcher `.*browser_.*`）。
+项目级钩子需要一次性授权：
 
 ```bash
 Z=/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs
@@ -29,11 +26,6 @@ node $Z hooks trust grant  --workspace <repo> --hook-digest <完整 64 位 diges
 ```
 
 改钩子配置要重启 ZCode；改脚本内容立即生效。
-
-## 为什么 gate 要查标记
-
-实测一个 110 分钟的会话：纯提醒版本向模型注入了 20 次，技能加载 0 次。单靠定时拒绝也不够——
-重试会在没加载的情况下通过。所以由 `Skill` 钩子写"已加载"标记，gate 只在标记新鲜（30 分钟）时放行。
 
 ## 配套实践
 

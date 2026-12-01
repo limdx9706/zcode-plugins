@@ -5,12 +5,9 @@ practice documents those hooks point at.
 
 | Hook | Fires before | What it does |
 | --- | --- | --- |
-| `pre-write-reminder` | `Write` / `Edit` / `ApplyPatch` | advisory: read the code, reuse, verify for real (30 min / session) |
-| `skill-loaded-marker` | `Skill` | records that a gate skill was loaded (marker file) |
-| `md-skill-gate` | editing `*.md` | **refuses** until `no-negative-echo` is loaded (30 min TTL) |
-| `browser-skill-gate` | any `*browser_*` tool | **refuses** until `playwright-best-practices` is loaded (30 min TTL) |
-| `residue-guard` | writing Markdown | **refuses** incoming text with strikethrough or listed phrases |
-| `residue-postcheck` | after writing Markdown | injects the offending lines that slipped through |
+| `pre-write-reminder` | `Write` / `Edit` / `ApplyPatch` | read the code, reuse, verify for real (30 min / session) |
+| `md-skill-reminder` | editing `*.md` | follow `no-negative-echo`: accepted final state only (30 min / session) |
+| `browser-skill-reminder` | any `*browser_*` tool | follow `playwright-best-practices`; drive the real UI (every call) |
 
 ## Install
 
@@ -31,20 +28,15 @@ Register in `<repo>/.zcode/config.json` (project scope):
         { "matcher": "Write|Edit|ApplyPatch",
           "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/pre-write-reminder.sh\"" }] },
         { "matcher": "Write|Edit|ApplyPatch",
-          "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/md-skill-gate.sh\"" }] },
-        { "matcher": ".*browser_.*",
-          "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/browser-skill-gate.sh\"" }] },
-        { "matcher": "Skill",
-          "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/skill-loaded-marker.sh\"" }] }
+          "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/md-skill-reminder.sh\"" }] }
       ]
     }
   }
 }
 ```
 
-Keep all four in the workspace config — the gates need the `Skill` marker hook in the same scope,
-because user-level entries do not fire for built-in tools. Workspace hooks then need a one-time
-trust grant:
+The browser reminder goes in `~/.zcode/cli/config.json` (user scope, matcher `.*browser_.*`).
+Workspace hooks then need a one-time trust grant:
 
 ```bash
 Z=/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs
@@ -53,12 +45,6 @@ node $Z hooks trust grant  --workspace <repo> --hook-digest <full 64-char digest
 ```
 
 Restart ZCode after changing hook configuration. Script edits apply immediately.
-
-## Why the gates check the marker
-
-An advisory version was measured over a 110-minute session: 20 injections reached the model, 0 skill
-loads. A timer-only deny is also weak — the retry passes whether or not the skill was loaded. So the
-marker hook records real `Skill` loads, and the gates refuse until that marker is fresh (30 min TTL).
 
 ## Practices
 

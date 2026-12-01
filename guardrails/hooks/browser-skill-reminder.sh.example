@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# PreToolUse(matcher: .*browser_.*) — before any browser tool call, inject the testing rule.
+# Injection only: it never blocks. Register at user level so it follows you across projects.
+input=$(cat)
+
+printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Every browser action must follow the skill `playwright-best-practices`. Load it first; for manual GUI testing or bug reproduction read testing-patterns/black-box-gui-testing.md, for component-library widgets read testing-patterns/component-library-widgets.md. Drive the real UI (click, type, upload); never inject state; screenshot every checkpoint and actually look at it."}}'
+exit 0
