@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# PreToolUse(matcher: Skill) — record which gate skills were actually loaded in this session.
+#
+# A "gate" hook can only see the current tool call, not the conversation, so it cannot tell whether
+# a skill was loaded. This hook closes that gap: when the Skill tool loads one of the gate skills,
+# it writes a marker that the gate hooks read.
+#
+#   no-negative-echo           -> /tmp/zcode-md-skill-loaded.<sessionId>
+#   playwright-best-practices  -> /tmp/zcode-playwright-loaded.<sessionId>
+input=$(cat)
+
+sid=$(printf '%s' "$input" | sed -n 's/.*"sessionId"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+[ -z "$sid" ] && sid="${CLAUDE_SESSION_ID:-}"
+[ -z "$sid" ] && sid="nosession"
+
+case "$input" in
+  *no-negative-echo*)          touch "/tmp/zcode-md-skill-loaded.${sid}" ;;
+esac
+case "$input" in
+  *playwright-best-practices*) touch "/tmp/zcode-playwright-loaded.${sid}" ;;
+esac
+exit 0

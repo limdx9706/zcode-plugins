@@ -12,9 +12,10 @@ hoping it remembers a long AGENTS.md.
 
 | File | Role |
 | --- | --- |
-| `hooks/pre-write-reminder.sh.example` | Before `Write`/`Edit`: read the surrounding code, reuse before rewriting, verify for real. 30 min / session |
-| `hooks/md-skill-reminder.sh.example` | Before editing `*.md`: **denies the first edit** in each 30-min window until `no-negative-echo` is loaded, then opens |
-| `hooks/browser-skill-reminder.sh.example` | Before any `*browser_*` tool: load `playwright-best-practices`. Every call |
+| `hooks/pre-write-reminder.sh.example` | Before `Write`/`Edit`: read the surrounding code, reuse before rewriting, verify for real. Advisory, 30 min / session |
+| `hooks/skill-loaded-marker.sh.example` | On `Skill` calls: writes the marker a gate hook reads (`no-negative-echo` → md marker, `playwright-best-practices` → browser marker) |
+| `hooks/md-skill-gate.sh.example` | Before editing `*.md`: **refuses** until `no-negative-echo` is loaded (marker fresh) |
+| `hooks/browser-skill-gate.sh.example` | Before any `*browser_*` tool: **refuses** until `playwright-best-practices` is loaded |
 | `practices/black-box-gui-testing.md` | Manual GUI testing method: four phases, observation rules, anti-patterns, checklist |
 | `practices/component-library-widgets.md` | TDesign / AntD / Element Plus widget semantics: hover vs click, controlled inputs, synthetic events |
 
@@ -48,8 +49,8 @@ are shipped as `.example` files you register deliberately.
    }
    ```
 
-   The browser hook belongs in `~/.zcode/cli/config.json` (user level) with `"matcher": ".*browser_.*"`,
-   because browser work happens in every project.
+   Keep all four in the workspace config: the browser gate needs the `Skill` marker hook next to it,
+   and user-level entries do not fire for built-in tools.
 
 3. Restart ZCode. Hook configuration is read at startup; editing the config mid-session has no effect.
    Editing a hook **script** does take effect immediately — scripts are read per call.
@@ -66,16 +67,25 @@ are shipped as `.example` files you register deliberately.
    Until then the hooks are `pending_trust` and silently never run (the app log shows
    `config.project_hooks.pending_trust`).
 
-## Why the Markdown hook denies instead of reminding
+## Gates: refuse until the skill is actually loaded
 
 A reminder is easy to read and skip. Measured on a real 110-minute session: the advisory version
 injected its text **20 times** (confirmed in the model I/O trace) and the agent called the skill
-**0 times**. Switching the first edit of each window to `permissionDecision: "deny"` with the
-instruction inside `permissionDecisionReason` changed the outcome immediately: the edit is refused,
-the agent loads the skill, retries, and the rest of the window is open. One blocked call per 30
-minutes per session is the price.
+**0 times**.
 
-Set `BLOCK=0` in the script for advisory-only behaviour.
+A plain timer-based deny is not much better: it refuses the first call of a window, but the retry
+passes whether or not the skill was loaded. That is a gate in name only.
+
+The real check is a pair of hooks:
+
+1. `skill-loaded-marker.sh` — `PreToolUse` with matcher `Skill`. When the Skill tool loads one of the
+   gate skills, it touches `/tmp/zcode-<gate>-loaded.<sessionId>`.
+2. `md-skill-gate.sh` / `browser-skill-gate.sh` — read that marker. Missing or older than `LOAD_TTL`
+   (default 1800s) → `permissionDecision: "deny"` with the reason; the agent loads the skill, retries,
+   and the call passes. `LOAD_TTL=0` keeps the marker valid for the whole session.
+
+The marker hook must live in the same scope as the gates: user-level hooks do not fire for built-in
+tools such as `Write`/`Edit`/`Skill`, so gates and marker belong in `<repo>/.zcode/config.json`.
 
 ## Hook contract
 
