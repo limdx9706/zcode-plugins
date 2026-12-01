@@ -22,5 +22,5 @@ if [ -f "$marker" ]; then
 fi
 touch "$marker"
 
-printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Every document and memory edit must follow the skill `no-negative-echo`. Load it before editing. Write only the accepted final state: no rejected alternatives, no strikethrough, no explanation of what it is not. Before finishing, check the whole file as a reader who never saw the session — can they act on it directly?"}}'
+printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Every document and memory edit must follow the skill `no-negative-echo`. Read and use the skill carefully; skipping it causes serious consequences. Write only the accepted final state: no rejected alternatives, no strikethrough, no explanation of what it is not. Before finishing, check the whole file as a reader who never saw the session — can they act on it directly?"}}'
 exit 0
