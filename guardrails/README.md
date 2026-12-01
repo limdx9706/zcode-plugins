@@ -9,6 +9,8 @@ practice documents those hooks point at.
 | `skill-loaded-marker` | `Skill` | records that a gate skill was loaded (marker file) |
 | `md-skill-gate` | editing `*.md` | **refuses** until `no-negative-echo` is loaded (30 min TTL) |
 | `browser-skill-gate` | any `*browser_*` tool | **refuses** until `playwright-best-practices` is loaded (30 min TTL) |
+| `residue-guard` | writing Markdown | **refuses** incoming text with strikethrough or listed phrases |
+| `residue-postcheck` | after writing Markdown | injects the offending lines that slipped through |
 
 ## Install
 

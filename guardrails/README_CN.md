@@ -8,6 +8,8 @@
 | `skill-loaded-marker` | `Skill` | 记录某个 skill 已被加载（写标记文件） |
 | `md-skill-gate` | 编辑 `*.md` | 未加载 `no-negative-echo` 就**拒绝**（标记 30 分钟内有效） |
 | `browser-skill-gate` | 任何 `*browser_*` 工具 | 未加载 `playwright-best-practices` 就**拒绝**（标记 30 分钟内有效） |
+| `residue-guard` | 写 Markdown | 写入内容带删除线/词表短语就**拒绝** |
+| `residue-postcheck` | 写完 Markdown | 把漏过的残留行注入到会话 |
 
 ## 安装
 

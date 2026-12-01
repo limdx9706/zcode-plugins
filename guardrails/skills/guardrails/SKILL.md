@@ -16,6 +16,8 @@ hoping it remembers a long AGENTS.md.
 | `hooks/skill-loaded-marker.sh.example` | On `Skill` calls: writes the marker a gate hook reads (`no-negative-echo` → md marker, `playwright-best-practices` → browser marker) |
 | `hooks/md-skill-gate.sh.example` | Before editing `*.md`: **refuses** until `no-negative-echo` is loaded (marker fresh) |
 | `hooks/browser-skill-gate.sh.example` | Before any `*browser_*` tool: **refuses** until `playwright-best-practices` is loaded |
+| `hooks/residue-guard.py.example` | Before a Markdown write: **refuses** text that still carries echo residue (strikethrough, configurable phrases) |
+| `hooks/residue-postcheck.sh.example` | After a Markdown write: injects the offending lines of whatever slipped through |
 | `practices/black-box-gui-testing.md` | Manual GUI testing method: four phases, observation rules, anti-patterns, checklist |
 | `practices/component-library-widgets.md` | TDesign / AntD / Element Plus widget semantics: hover vs click, controlled inputs, synthetic events |
 
@@ -86,6 +88,23 @@ The real check is a pair of hooks:
 
 The marker hook must live in the same scope as the gates: user-level hooks do not fire for built-in
 tools such as `Write`/`Edit`/`Skill`, so gates and marker belong in `<repo>/.zcode/config.json`.
+
+## Loading the skill is not the same as following it
+
+The gates above only guarantee the skill was loaded. A model can load it to clear the block and then
+write a document that still says "previously this was wrong, now it is X". Two extra layers target
+the artifact itself:
+
+1. `residue-guard.py` (PreToolUse) inspects **the text being written** — `Write.content` /
+   `Edit.new_string`, never the file on disk. A cleanup edit whose `old_string` holds the residue and
+   whose `new_string` is clean therefore passes; only dirty incoming text is refused.
+2. `residue-postcheck.sh` (PostToolUse) re-reads the written file and injects the matching lines.
+   PostToolUse cannot block, so this is the visibility layer.
+
+Only objective signals are checked: `~~strikethrough~~` and a phrase list. The list lives in
+`~/.zcode/hooks/residue-terms.txt` (one per line) with four conservative defaults. Broad words such
+as "corrected" / "originally" were rejected as defaults: a scan of one memory directory produced 117
+hits, almost all legitimate ("a colleague said the old layout could be deleted").
 
 ## Hook contract
 
