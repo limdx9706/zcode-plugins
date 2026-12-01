@@ -88,6 +88,20 @@
         "zh-CN": "微信公众号推文排版纪律：结构、一次性设计系统、微信安全 HTML、封面/首屏、图片版权、可访问性、中英混排与草稿交付。"
       },
       "category": "content-creation"
+    },
+    {
+      "name": "guardrails",
+      "source": "./guardrails",
+      "version": "0.1.0",
+      "description": "PreToolUse hooks that make the agent read before writing, load no-negative-echo before editing Markdown, and load playwright-best-practices before browser work. Ships the hook templates plus GUI-testing practice docs.",
+      "displayName": "Guardrails",
+      "displayName_i18n": {
+        "zh-CN": "护栏钩子"
+      },
+      "description_i18n": {
+        "zh-CN": "把行为护栏装成 PreToolUse 钩子：改代码前提醒先读现场、改 md 前加载 no-negative-echo、浏览器操作前加载 playwright-best-practices；附带 GUI 测试实践文档。"
+      },
+      "category": "developer-tools"
     }
   ]
 }

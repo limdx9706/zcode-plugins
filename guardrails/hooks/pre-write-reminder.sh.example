@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# PreToolUse(Write|Edit|ApplyPatch) — remind the agent to read the codebase before editing.
+# Throttle: once per session per 30 minutes (each conversation has its own window).
+# Register in the workspace config (<repo>/.zcode/config.json) so it only runs in that project.
+input=$(cat)
+
+sid=$(printf '%s' "$input" | sed -n 's/.*"sessionId"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+[ -z "$sid" ] && sid="${CLAUDE_SESSION_ID:-}"
+[ -z "$sid" ] && sid="nosession"
+
+marker="/tmp/zcode-guardrail-pre-write.${sid}"
+now=$(date +%s)
+if [ -f "$marker" ]; then
+  last=$(stat -f %m "$marker" 2>/dev/null || stat -c %Y "$marker" 2>/dev/null || echo 0)
+  [ $((now - last)) -lt 1800 ] && exit 0
+fi
+touch "$marker"
+
+printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"[Before writing] Read first: grep the surrounding code and the nearest existing implementation, follow its style, and reuse rather than rewrite. Change only what the task needs. Verify with a real pass/fail check afterwards — looking right is not done."}}'
+exit 0

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# PreToolUse(matcher: .*browser_.*) — before any Playwright / browser tool call, point the agent at
+# the playwright-best-practices skill. No throttle: every browser action should follow the skill.
+# Register at user level so it works in every project.
+input=$(cat)
+printf '[%s] %s\n' "$(date '+%F %T')" "$(printf '%s' "$input" | head -c 300)" >> /tmp/zcode-guardrail-browser.log
+
+printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"[Browser] Load the skill `playwright-best-practices` before acting. For manual GUI testing or bug reproduction read testing-patterns/black-box-gui-testing.md; for component-library widgets read testing-patterns/component-library-widgets.md. Never inject values into a form — drive the UI the way a user does."}}'
+exit 0

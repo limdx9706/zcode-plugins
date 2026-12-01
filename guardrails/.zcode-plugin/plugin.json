@@ -1,0 +1,25 @@
+{
+  "name": "guardrails",
+  "version": "0.1.0",
+  "description": "Install agent guardrails as ZCode hooks: a read-before-write reminder, markdown delivery discipline (no-negative-echo), and Playwright GUI-testing practice pointers.",
+  "description_i18n": {
+    "en": "Install agent guardrails as ZCode hooks: a read-before-write reminder, markdown delivery discipline (no-negative-echo), and Playwright GUI-testing practice pointers.",
+    "zh-CN": "把行为护栏装成 ZCode 钩子：改代码前提醒先读现场、改 md 前提醒加载 no-negative-echo、做浏览器操作前指向 playwright-best-practices。"
+  },
+  "author": {
+    "name": "lidongxin",
+    "url": "https://github.com/limdx9706"
+  },
+  "homepage": "https://github.com/limdx9706/zcode-plugins/tree/main/guardrails",
+  "repository": "https://github.com/limdx9706/zcode-plugins",
+  "license": "MIT",
+  "keywords": [
+    "hooks",
+    "guardrails",
+    "playwright",
+    "markdown",
+    "no-negative-echo",
+    "zcode"
+  ],
+  "skills": "./skills"
+}

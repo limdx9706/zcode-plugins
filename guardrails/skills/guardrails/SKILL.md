@@ -1,0 +1,116 @@
+---
+name: guardrails
+description: Use when installing, adapting, or debugging agent behavior guardrails in ZCode — hooks that remind the model to read the codebase before writing, to load no-negative-echo before editing Markdown, and to load playwright-best-practices before browser work, including per-session throttling and workspace hook trust.
+---
+
+# Guardrails
+
+Small PreToolUse hooks that put a rule in front of the model at the moment it matters, instead of
+hoping it remembers a long AGENTS.md.
+
+## What is in this plugin
+
+| File | Role |
+| --- | --- |
+| `hooks/pre-write-reminder.sh.example` | Before `Write`/`Edit`: read the surrounding code, reuse before rewriting, verify for real. 30 min / session |
+| `hooks/md-skill-reminder.sh.example` | Before editing `*.md`: load `no-negative-echo`. 30 min / session |
+| `hooks/browser-skill-reminder.sh.example` | Before any `*browser_*` tool: load `playwright-best-practices`. Every call |
+| `practices/black-box-gui-testing.md` | Manual GUI testing method: four phases, observation rules, anti-patterns, checklist |
+| `practices/component-library-widgets.md` | TDesign / AntD / Element Plus widget semantics: hover vs click, controlled inputs, synthetic events |
+
+Nothing here is auto-registered: a plugin's own `hooks/hooks.json` would run on install, so these
+are shipped as `.example` files you register deliberately.
+
+## Install
+
+1. Copy the scripts you want somewhere stable and drop `.example`:
+
+   ```bash
+   mkdir -p ~/.zcode/hooks
+   cp hooks/*.sh.example ~/.zcode/hooks/            # then rename each: mv x.sh.example x.sh
+   ```
+
+2. Register them. Put project-scoped rules in `<repo>/.zcode/config.json`:
+
+   ```json
+   {
+     "hooks": {
+       "enabled": true,
+       "events": {
+         "PreToolUse": [
+           { "matcher": "Write|Edit|ApplyPatch",
+             "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/pre-write-reminder.sh\"" }] },
+           { "matcher": "Write|Edit|ApplyPatch",
+             "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/md-skill-reminder.sh\"" }] }
+         ]
+       }
+     }
+   }
+   ```
+
+   The browser hook belongs in `~/.zcode/cli/config.json` (user level) with `"matcher": ".*browser_.*"`,
+   because browser work happens in every project.
+
+3. Restart ZCode. Hook configuration is read at startup; editing the config mid-session has no effect.
+   Editing a hook **script** does take effect immediately — scripts are read per call.
+
+4. If the hooks live in a **workspace** config, grant trust once:
+
+   ```bash
+   Z=/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs
+   node $Z hooks trust review --workspace <repo> --json     # read bundleDigest + hookDeclarationDigest
+   node $Z hooks trust grant  --workspace <repo> --hook-digest <full-64-char-digest>
+   node $Z hooks trust status --workspace <repo> --json
+   ```
+
+   Until then the hooks are `pending_trust` and silently never run (the app log shows
+   `config.project_hooks.pending_trust`).
+
+## Hook contract
+
+- Event: `PreToolUse`. Seven events exist: `SessionStart`, `UserPromptSubmit`, `PreToolUse`,
+  `PermissionRequest`, `PostToolUse`, `PostToolUseFailure`, `Stop`.
+- Input arrives on stdin as one JSON line: `tool_name`, `tool_input`, `sessionId`, `cwd`, `mode`,
+  `riskLevel`, `sideEffectScope`.
+- Output one JSON line: `{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"…"}}`.
+  That text is injected into the conversation. `exit 0` passes, `exit 2` (or
+  `"permissionDecision":"deny"`) blocks.
+- `matcher` is a case-sensitive regex over the **tool name** (`Write|Edit|ApplyPatch`,
+  `.*browser_.*`). It cannot see file paths — filter `file_path` inside the script.
+- Throttling pattern used here: a marker file keyed by `sessionId`, compared against `mtime`.
+  Keying by session means conversation A's reminder never suppresses conversation B's.
+
+## Practices these hooks point at
+
+- Playwright: [currents-dev/playwright-best-practices-skill](https://github.com/currents-dev/playwright-best-practices-skill) (MIT).
+  The two files in `practices/` are additions to that skill; copy them into
+  `testing-patterns/` of your local copy.
+- Markdown delivery: [LB623/no-negative-echo](https://github.com/LB623/no-negative-echo) (MIT).
+  Write the accepted state only; keep rejected alternatives in the session, not in the artifact.
+
+## Pitfalls worth knowing (all verified)
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `Skill not found: <name>` although the folder exists | `description` in SKILL.md exceeds **1024 characters** → the skill is dropped silently | keep it under 1024 |
+| Skill listed twice / UI shows `name:name` and invocation fails | the same skill is registered from two roots (e.g. `~/.zcode/skills/x` symlinked to `~/.agents/skills/x`) | keep exactly one registration |
+| Hook never fires for `Write`/`Edit` | it is registered at **user** level; user-level entries do not fire for built-in file tools | register in `<repo>/.zcode/config.json` + grant trust |
+| Hook registered but silent | workspace hooks are `pending_trust` | `hooks trust grant` with the full 64-char digest |
+| `workspace_hooks_snapshot_mismatch` on grant | short/truncated digest | pass the complete digest from `trust review` |
+| Hook still not running after config edit | config is snapshotted at startup | restart ZCode |
+| Throttle misbehaves | `${CLAUDE_SESSION_ID}` missing | parse `sessionId` from the stdin payload instead |
+
+## Verify a hook works
+
+```bash
+# feed a sample payload by hand
+echo '{"sessionId":"test","tool_name":"Write","tool_input":{"file_path":"/tmp/a.md"}}' \
+  | bash ~/.zcode/hooks/md-skill-reminder.sh
+# expect one JSON line the first time, empty output the second time within 30 min
+
+# and check the runner actually invoked it
+grep '"hook.run.allowed"' ~/.zcode/cli/log/zcode-$(date +%F).jsonl | tail -3
+```
+
+`hook.run.allowed` records carry `matcher`, `toolName`, `source` (`config.PreToolUse.0.0` for user
+level, `project.workspace-hook-…` for workspace level) and `durationMs`.
