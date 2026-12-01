@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
-# PreToolUse(Write|Edit|ApplyPatch) — before editing a Markdown document, remind the agent to load
-# the no-negative-echo skill: write only the accepted final state, no "previously wrong / corrected /
-# pitfall" residue, no struck-through old values.
-# Filter: *.md / *.mdx only. Throttle: once per session per 30 minutes.
+# PreToolUse(Write|Edit|ApplyPatch) — before editing a Markdown document, require the agent to load
+# the no-negative-echo skill.
+#
+# Behaviour: the FIRST *.md edit in each 30-minute window per session is DENIED with a reason that
+# tells the agent to call the Skill tool for no-negative-echo and retry. Retrying passes, and the
+# rest of the window is open. Set BLOCK=0 for an advisory-only reminder (additionalContext).
+# Filter: *.md / *.mdx. Throttle key: sessionId from the stdin payload.
+
 input=$(cat)
+
+BLOCK=1
 
 fp=$(printf '%s' "$input" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 case "$fp" in
@@ -11,17 +17,25 @@ case "$fp" in
   *) exit 0 ;;
 esac
 
+printf '[%s] %s\n' "$(date '+%F %T')" "$fp" >> /tmp/zcode-md-skill-hook.log
+
 sid=$(printf '%s' "$input" | sed -n 's/.*"sessionId"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 [ -z "$sid" ] && sid="${CLAUDE_SESSION_ID:-}"
 [ -z "$sid" ] && sid="nosession"
 
-marker="/tmp/zcode-guardrail-md.${sid}"
+marker="/tmp/zcode-md-no-negative-echo.${sid}"
 now=$(date +%s)
 if [ -f "$marker" ]; then
-  last=$(stat -f %m "$marker" 2>/dev/null || stat -c %Y "$marker" 2>/dev/null || echo 0)
+  last=$(stat -f %m "$marker" 2>/dev/null || echo 0)
   [ $((now - last)) -lt 1800 ] && exit 0
 fi
 touch "$marker"
 
-printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"[Before editing a doc] Load the skill `no-negative-echo`: describe only the accepted final state. Do not write rejected alternatives, self-corrections, or struck-through old values. Where an exclusion is genuinely needed for safety or accuracy, state the rule, not the history."}}'
+MSG='[Doc edit] Call the Skill tool for `no-negative-echo` first, then retry this edit (this session will not be blocked again for 30 minutes). Write only the accepted final state: no rejected alternatives, no self-corrections, no struck-through old values.'
+
+if [ "$BLOCK" = "1" ]; then
+  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"%s"}}' "$MSG"
+else
+  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"%s"}}' "$MSG"
+fi
 exit 0

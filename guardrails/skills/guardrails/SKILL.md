@@ -13,7 +13,7 @@ hoping it remembers a long AGENTS.md.
 | File | Role |
 | --- | --- |
 | `hooks/pre-write-reminder.sh.example` | Before `Write`/`Edit`: read the surrounding code, reuse before rewriting, verify for real. 30 min / session |
-| `hooks/md-skill-reminder.sh.example` | Before editing `*.md`: load `no-negative-echo`. 30 min / session |
+| `hooks/md-skill-reminder.sh.example` | Before editing `*.md`: **denies the first edit** in each 30-min window until `no-negative-echo` is loaded, then opens |
 | `hooks/browser-skill-reminder.sh.example` | Before any `*browser_*` tool: load `playwright-best-practices`. Every call |
 | `practices/black-box-gui-testing.md` | Manual GUI testing method: four phases, observation rules, anti-patterns, checklist |
 | `practices/component-library-widgets.md` | TDesign / AntD / Element Plus widget semantics: hover vs click, controlled inputs, synthetic events |
@@ -65,6 +65,17 @@ are shipped as `.example` files you register deliberately.
 
    Until then the hooks are `pending_trust` and silently never run (the app log shows
    `config.project_hooks.pending_trust`).
+
+## Why the Markdown hook denies instead of reminding
+
+A reminder is easy to read and skip. Measured on a real 110-minute session: the advisory version
+injected its text **20 times** (confirmed in the model I/O trace) and the agent called the skill
+**0 times**. Switching the first edit of each window to `permissionDecision: "deny"` with the
+instruction inside `permissionDecisionReason` changed the outcome immediately: the edit is refused,
+the agent loads the skill, retries, and the rest of the window is open. One blocked call per 30
+minutes per session is the price.
+
+Set `BLOCK=0` in the script for advisory-only behaviour.
 
 ## Hook contract
 

@@ -6,7 +6,7 @@ practice documents those hooks point at.
 | Hook | Fires before | Message | Throttle |
 | --- | --- | --- | --- |
 | `pre-write-reminder` | `Write` / `Edit` / `ApplyPatch` | read the surrounding code, reuse before rewriting, verify for real | 30 min / session |
-| `md-skill-reminder` | editing `*.md` | load `no-negative-echo` | 30 min / session |
+| `md-skill-reminder` | editing `*.md` | load `no-negative-echo` — **blocks the first edit per window** until loaded | 30 min / session |
 | `browser-skill-reminder` | any `*browser_*` tool | load `playwright-best-practices` | every call |
 
 ## Install
@@ -45,6 +45,12 @@ node $Z hooks trust grant  --workspace <repo> --hook-digest <full 64-char digest
 ```
 
 Restart ZCode after changing hook configuration. Script edits apply immediately.
+
+## Why the Markdown hook blocks
+
+An advisory version was measured over a 110-minute session: 20 injections reached the model, 0 skill
+loads. Denying the first `.md` edit of each window (reason carries the instruction) makes the agent
+load the skill and retry. Set `BLOCK=0` in the script to go back to reminders.
 
 ## Practices
 
