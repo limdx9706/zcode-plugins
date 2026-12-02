@@ -1,0 +1,27 @@
+{
+  "name": "bruno",
+  "version": "0.1.0",
+  "description": "Drive the Bruno CLI (bru): run collection requests and folders, select environments, capture JSON/JUnit/HTML reports, import OpenAPI/WSDL specs, and generate collection docs.",
+  "description_i18n": {
+    "en": "Drive the Bruno CLI (bru): run collection requests and folders, select environments, capture JSON/JUnit/HTML reports, import OpenAPI/WSDL specs, and generate collection docs.",
+    "zh-CN": "驱动 Bruno CLI（bru）：命令行运行集合请求与文件夹、选择环境、产出 JSON/JUnit/HTML 报告、导入 OpenAPI/WSDL、生成集合文档。"
+  },
+  "author": {
+    "name": "lidongxin",
+    "url": "https://github.com/limdx9706"
+  },
+  "homepage": "https://docs.usebruno.com/bru-cli/overview",
+  "repository": "https://github.com/limdx9706/zcode-plugins",
+  "license": "MIT",
+  "keywords": [
+    "bruno",
+    "bru",
+    "api",
+    "http-client",
+    "opencollection",
+    "api-testing",
+    "接口调试",
+    "API 测试"
+  ],
+  "skills": "./skills"
+}

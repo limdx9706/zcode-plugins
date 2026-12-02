@@ -102,6 +102,21 @@
         "zh-CN": "把行为护栏装成 PreToolUse 钩子：改代码前提醒先读现场、改 md 前加载 no-negative-echo、浏览器操作前加载 playwright-best-practices；附带 GUI 测试实践文档。"
       },
       "category": "developer-tools"
+    },
+    {
+      "name": "bruno",
+      "source": "./bruno",
+      "version": "0.1.0",
+      "description": "Drive the Bruno CLI (bru): run collection requests and folders, select environments, capture JSON/JUnit/HTML reports, import OpenAPI/WSDL specs, and generate collection docs.",
+      "displayName": "Bruno CLI",
+      "displayName_i18n": {
+        "zh-CN": "Bruno 接口调试"
+      },
+      "description_i18n": {
+        "zh-CN": "驱动 Bruno CLI（bru）：命令行运行集合请求与文件夹、选择环境、产出 JSON/JUnit/HTML 报告、导入 OpenAPI/WSDL、生成集合文档。"
+      },
+      "category": "developer-tools",
+      "icon": "./bruno/assets/icon-256.png"
     }
   ]
 }
