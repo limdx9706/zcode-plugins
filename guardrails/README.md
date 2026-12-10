@@ -5,9 +5,13 @@ practice documents those hooks point at.
 
 | Hook | Fires before | What it does |
 | --- | --- | --- |
-| `pre-write-reminder` | `Write` / `Edit` / `ApplyPatch` | read the code, reuse, verify for real (30 min / session) |
-| `md-skill-reminder` | editing `*.md` | follow `no-negative-echo`: accepted final state only (30 min / session) |
+| `pre-write-reminder` | `Write` / `Edit` / `ApplyPatch` | read the code, reuse, verify for real (30 min / session, one project by path) |
+| `md-skill-reminder` | editing `*.md` | follow `no-negative-echo`: accepted final state only (every edit) |
 | `browser-skill-reminder` | any `*browser_*` tool | follow `playwright-best-practices`; drive the real UI (every call) |
+
+All three are registered at **user scope**, so one install covers every workspace. A matcher only
+sees the tool name, so the two file-editing reminders filter `tool_input.file_path` inside the
+script.
 
 ## Install
 
@@ -17,7 +21,7 @@ cp hooks/*.sh.example ~/.zcode/hooks/
 cd ~/.zcode/hooks && for f in *.sh.example; do mv "$f" "${f%.example}"; done
 ```
 
-Register in `<repo>/.zcode/config.json` (project scope):
+Register in `~/.zcode/cli/config.json`:
 
 ```json
 {
@@ -25,6 +29,8 @@ Register in `<repo>/.zcode/config.json` (project scope):
     "enabled": true,
     "events": {
       "PreToolUse": [
+        { "matcher": ".*browser_.*",
+          "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/browser-skill-reminder.sh\"" }] },
         { "matcher": "Write|Edit|ApplyPatch",
           "hooks": [{ "type": "command", "command": "bash \"$HOME/.zcode/hooks/pre-write-reminder.sh\"" }] },
         { "matcher": "Write|Edit|ApplyPatch",
@@ -35,16 +41,16 @@ Register in `<repo>/.zcode/config.json` (project scope):
 }
 ```
 
-The browser reminder goes in `~/.zcode/cli/config.json` (user scope, matcher `.*browser_.*`).
-Workspace hooks then need a one-time trust grant:
+Restart ZCode after changing hook configuration. Script edits apply immediately.
+
+If you prefer a single repository instead, the same entries work in `<repo>/.zcode/config.json`;
+workspace hooks then need a one-time trust grant or they never run:
 
 ```bash
 Z=/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs
 node $Z hooks trust review --workspace <repo> --json
 node $Z hooks trust grant  --workspace <repo> --hook-digest <full 64-char digest>
 ```
-
-Restart ZCode after changing hook configuration. Script edits apply immediately.
 
 ## Practices
 
@@ -57,8 +63,8 @@ Restart ZCode after changing hook configuration. Script edits apply immediately.
 ## Read the skill
 
 `skills/guardrails/SKILL.md` carries the hook contract, the pitfalls (1024-character skill
-descriptions are dropped silently, duplicate registrations break invocation, user-level hooks miss
-built-in file tools) and the commands to verify a hook is actually running.
+descriptions are dropped silently, duplicate registrations break invocation, workspace hooks stay
+untrusted and silent until granted) and the commands to verify a hook is actually running.
 
 ## License
 

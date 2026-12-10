@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 # PreToolUse(Write|Edit|ApplyPatch) — remind the agent to read the codebase before editing.
 # Throttle: once per session per 30 minutes (each conversation has its own window).
-# Register in the workspace config (<repo>/.zcode/config.json) so it only runs in that project.
+# Registered at user scope, limited to one project by the path filter below — the matcher only
+# sees the tool name, so scoping by path has to happen here. Change PROJECT to your repo root.
 input=$(cat)
+
+fp=$(printf '%s' "$input" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+PROJECT="$HOME/Desktop/ydt"
+case "$fp" in
+  "$PROJECT"/*) ;;
+  *) exit 0 ;;
+esac
 
 sid=$(printf '%s' "$input" | sed -n 's/.*"sessionId"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 [ -z "$sid" ] && sid="${CLAUDE_SESSION_ID:-}"
