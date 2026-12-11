@@ -1,0 +1,24 @@
+{
+  "name": "wait-what",
+  "version": "0.1.0",
+  "description": "Re-pitch the previous reply when the user signals it did not land: add the missing context first, then restate it in the conversation's language using the bundled glossary (GLOSSARY.md). Adapted from mattpocock/skills productivity/wait-what.",
+  "description_i18n": {
+    "en": "Re-pitch the previous reply when the user signals it did not land: add the missing context first, then restate it in the conversation's language using the bundled glossary (GLOSSARY.md). Adapted from mattpocock/skills productivity/wait-what.",
+    "zh-CN": "用户表示上一条回复没讲明白时，先补背景，再用随附的「说人话」词表（GLOSSARY.md）重讲一遍。改自 mattpocock/skills 的 productivity/wait-what。"
+  },
+  "author": {
+    "name": "lidongxin",
+    "url": "https://github.com/limdx9706"
+  },
+  "homepage": "https://github.com/limdx9706/zcode-plugins/tree/main/wait-what",
+  "repository": "https://github.com/limdx9706/zcode-plugins",
+  "license": "MIT",
+  "keywords": [
+    "wait-what",
+    "glossary",
+    "ubiquitous-language",
+    "re-pitch",
+    "zcode"
+  ],
+  "skills": "./skills"
+}

@@ -117,6 +117,20 @@
       },
       "category": "developer-tools",
       "icon": "./bruno/assets/icon-256.png"
+    },
+    {
+      "name": "wait-what",
+      "source": "./wait-what",
+      "version": "0.1.0",
+      "description": "Re-pitch the previous reply when the user signals it did not land: add the missing context first, then restate it in the conversation's language using the bundled glossary. Adapted from mattpocock/skills.",
+      "displayName": "Wait What",
+      "displayName_i18n": {
+        "zh-CN": "说人话"
+      },
+      "description_i18n": {
+        "zh-CN": "用户表示上一条回复没讲明白时，先补背景，再用随附的说人话词表（GLOSSARY.md）重讲一遍。改自 mattpocock/skills 的 productivity/wait-what。"
+      },
+      "category": "productivity"
     }
   ]
 }
